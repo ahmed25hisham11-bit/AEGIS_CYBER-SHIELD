@@ -8,19 +8,17 @@
 
 ## 🌟 What's New in the Latest Release
 
+- **New Visual Identity**: Integrated a custom-designed high-tech cybersecurity logo for the AEGIS XDR platform dashboard and authentication interfaces.
+- **Enhanced Network Analysis**: Upgraded the network acquisition logic to provide granular, meaningful forensic information including destination IPs, process associations, and service identification.
+- **Advanced AI Risk Fusion Integration**: The "Advanced Offline AI" engine's insights are now seamlessly integrated into the core Risk Fusion Engine, normalizing AI classification data into actionable security events that drive the final risk score and attack graph.
+- **Robust PDF Export Pipeline**: Optimized the server-side PDF forensic report generation. Implemented a robust authenticated download mechanism capable of handling large evidence datasets (100MB+) efficiently while preserving session cookies.
+- **Hash Analyzer Improvements**: Resolved skipped execution bugs, ensuring the Hash Analyzer reliably executes during the Evidence Analysis phase.
+- **GitHub & Deployment Optimization**: Configured `.gitignore` to elegantly handle Git file size limitations (files > 100MB) while preserving critical code, ML models, and configuration files for smooth deployment.
 - **File System Forensics (DFIR Extension)**: Three new modules complete a full file-system investigation loop:
-  - `file_inventory.py` — Recursive SHA-256 filesystem scanner (C:\Users, ProgramData, Temp)
-  - `deleted_files_detector.py` — Hybrid Recycle Bin + MFTECmd deleted file detection
-  - `file_analyzer.py` — 7 detection rules (mass deletion, shadow copy deletion, log clearing, etc.) with MITRE ATT&CK mapping and timeline reconstruction
-  - Results feed into the AI Risk Fusion Engine and appear in the dashboard Evidence tab
-- **Data Acquisition Orchestrator**: Upgraded the evidence collection phase with a robust orchestrator that enforces volatile-to-non-volatile order, generates cryptographic chain-of-custody manifests, and outputs an interactive HTML summary report.
-- **Dynamic Live CLI Execution**: Replaced silent execution with a real-time `Rich` CLI dashboard. Monitors module progress, streams output without flooding the console, and shows elapsed time for forensic tasks.
-- **Hardened Memory Forensics Pipeline**: Migrated from brittle string parsing to a robust Volatility 3 JSON-based memory analysis pipeline (`-r json`), improving detection of hidden processes and network anomalies.
-- **Sequence-Aware AI Risk Fusion**: Upgraded the AI engine to use LSTM models for sequence-aware attack chain scoring and dynamic weight adjustment, improving detection of advanced persistent threats.
-- **Phase 10 Advanced Offline AI Engine**: Integrated a deep historical threat correlation engine into the main CLI orchestrator. This standalone pipeline provides deeper post-incident analysis.
-- **Fusion SIEM Dashboard UI**: Finalized production-ready SIEM visual components including Risk Gauges, Dynamic Attack Chains, and Top Event metrics for advanced data visibility.
-- **PDF Forensic Report Export**: Added server-side PDF report generation (`/api/export/pdf`) accessible from the Dashboard Reports page. Includes system info, pipeline timing, per-phase breakdown, severity distribution, executive summary, and evidence manifest. Works fully offline using `xhtml2pdf`.
-- **Dashboard Security Audit**: Hardened the Web UI with brute-force login protection, robust authentication, and secure session handling.
+  - `file_inventory.py`, `deleted_files_detector.py`, and `file_analyzer.py` mapping to MITRE ATT&CK.
+- **Dynamic Live CLI Execution**: Real-time `Rich` CLI dashboard that monitors module progress, streams output, and shows elapsed time for forensic tasks.
+- **Sequence-Aware AI Risk Fusion**: LSTM models for sequence-aware attack chain scoring and dynamic weight adjustment.
+- **Fusion SIEM Dashboard UI**: Finalized production-ready SIEM visual components including Risk Gauges, Dynamic Attack Chains, and Top Event metrics.
 
 ---
 
@@ -99,31 +97,33 @@
 
 ---
 
-## Installation
+## 🚀 Quick Start Guide (طريقة التحميل والتشغيل)
+
+### 1. Download from GitHub (التحميل)
 
 ```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd "AEGIS final"
+# Clone the official repository
+git clone https://github.com/ahmed25hisham11-bit/AEGIS_CYBER-SHIELD.git
 
-# 2. Install all dependencies (unified, de-duplicated)
+# Navigate to the project directory
+cd "AEGIS_CYBER-SHIELD/AEGIS final"
+# Or if you are already in the directory:
+# cd "AEGIS final"
+
+# Install all dependencies (unified, de-duplicated)
 pip install -r requirements.txt
 
-# 3. Verify PyTorch
+# Verify PyTorch and Rich CLI installation
 python -c "import torch; print('PyTorch', torch.__version__)"
-
-# 4. Verify rich CLI library
 python -c "from rich.console import Console; Console().print('[green]rich OK[/green]')"
 ```
 
----
+### 2. Running the AEGIS Pipeline (التشغيل)
 
-## Running the Full Pipeline
-
-> ⚠️ **Run from `AEGIS final/` as Administrator** (right-click PowerShell → "Run as Admin")
+> ⚠️ **IMPORTANT**: You MUST run your terminal (Command Prompt or PowerShell) as **Administrator** for the forensic collection modules to work properly.
 
 ```bash
-# FULL 10-phase pipeline with Live Status Stream:
+# Run the FULL 10-phase pipeline with Live Interactive CLI:
 python aegis_cli.py
 
 # Evidence collection only (Phases 1–2)
@@ -134,15 +134,21 @@ python aegis_cli.py --analyze-only
 
 # Run a specific module
 python aegis_cli.py --module hash_analyzer
-python aegis_cli.py --module memory_analysis
-python aegis_cli.py --module correlation
 
-# Launch dashboard with existing analysis data (no pipeline)
+# Launch dashboard with existing analysis data
 python aegis_cli.py --dashboard-only --port 5000
-
-# Feed dashboard and launch server manually
-python dashboard_feed.py --launch
 ```
+
+### 3. Accessing the Dashboard (لوحة التحكم)
+
+```bash
+# To run the dashboard manually:
+cd dashboard
+python app.py
+```
+- Open your browser and navigate to: **`http://localhost:5000`**
+- **Username**: `admin`
+- **Password**: `aegis2024`
 
 ---
 
