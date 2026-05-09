@@ -72,7 +72,6 @@ desktop.ini
 # ── Large Datasets & Unwanted files for GitHub ───────────
 Decision-engine/aegis/ai_risk_engine/botsv3_data_set/
 dashboard/data/
-Digital Evidence/
 AI_AEGIS_Final/data/raw/
 Evidence Analysis/memory_analysis/memdump.raw
 Evidence Analysis/memory_analysis/volatility3-develop/
