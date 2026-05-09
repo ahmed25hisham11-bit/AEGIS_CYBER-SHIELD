@@ -1,0 +1,154 @@
+{
+    "correlation_threshold": 60,
+    "min_confidence_score": 40,
+    "enable_hash_correlation": true,
+    "debug_mode": false,
+    "modules": {
+        "entropy": true,
+        "signature": true,
+        "correlation": true
+    },
+    "windows": {
+        "system_names": [
+            "svchost.exe",
+            "lsass.exe",
+            "explorer.exe",
+            "winlogon.exe",
+            "smss.exe",
+            "csrss.exe",
+            "services.exe",
+            "spoolsv.exe",
+            "taskmgr.exe",
+            "dwm.exe",
+            "conhost.exe"
+        ],
+        "system_paths": [
+            "c:/windows/system32",
+            "c:/windows/syswow64",
+            "c:/windows",
+            "c:/program files",
+            "c:/program files (x86)"
+        ],
+        "whitelist_components": [
+            "winsxs",
+            "installer",
+            "servicing",
+            "update"
+        ],
+        "dangerous_extensions": [
+            ".exe",
+            ".dll",
+            ".sys",
+            ".bat",
+            ".cmd",
+            ".ps1",
+            ".scr",
+            ".vbs",
+            ".js",
+            ".wsf",
+            ".msi"
+        ],
+        "whitelist_paths": [
+            "winsxs",
+            "microsoft",
+            "windowsapps",
+            "installer",
+            "servicing",
+            "temp/mu_",
+            "update",
+            "android/sdk"
+        ]
+    },
+    "linux": {
+        "system_names": [
+            "systemd",
+            "init",
+            "kthreadd",
+            "sshd",
+            "cron",
+            "bash",
+            "sh",
+            "sudo",
+            "su",
+            "login"
+        ],
+        "system_paths": [
+            "/bin",
+            "/sbin",
+            "/usr/bin",
+            "/usr/sbin",
+            "/lib",
+            "/usr/lib",
+            "/lib64",
+            "/usr/lib64"
+        ],
+        "whitelist_components": [
+            "dpkg",
+            "rpm",
+            "apt",
+            "pacman",
+            "flatpak",
+            "snap"
+        ],
+        "dangerous_extensions": [
+            ".sh",
+            ".py",
+            ".pl",
+            ".rb",
+            ".elf",
+            ".so",
+            ".o",
+            ".run",
+            ".bin"
+        ],
+        "suspicious_locations": [
+            "/tmp",
+            "/dev/shm",
+            "/var/tmp",
+            "/.config",
+            "/home/*/.ssh"
+        ],
+        "whitelist_paths": [
+            "/usr/share",
+            "/var/cache",
+            "/opt",
+            "/snap",
+            "/flatpak",
+            "/usr/local"
+        ]
+    },
+    "scoring_weights": {
+        "high_risk_score": 20,
+        "executable_file": 10,
+        "masquerading": 35,
+        "double_extension": 30,
+        "recent_executable": 12,
+        "suspicious_location": 25,
+        "hash_correlation": 15,
+        "unusual_permissions": 20,
+        "hidden_file": 15,
+        "setuid_bit": 30,
+        "no_signature": 25,
+        "invalid_signature": 35,
+        "high_entropy": 30,
+        "very_high_entropy": 40,
+        "valid_signature_bonus": 10
+    },
+    "entropy_thresholds": {
+        "enable": true,
+        "high": 7.0,
+        "very_high": 7.5,
+        "enable_entropy_check": true
+    },
+    "signature_check": {
+        "enable": true,
+        "trusted_publishers": [
+            "Microsoft Corporation",
+            "Microsoft Windows",
+            "Canonical Ltd.",
+            "Red Hat, Inc.",
+            "Apple Inc."
+        ]
+    },
+    "enable_entropy_check": false
+}

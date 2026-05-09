@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS CyberShield — SOC Dashboard</title>
+    <meta name="description" content="AEGIS Incident Response & Digital Forensics Platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="aegis_logo_final.png" alt="Logo" style="width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));">
+                <div class="logo-text">
+                    <h1>AEGIS</h1>
+                    <p>CyberShield Platform</p>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section">
+                <div class="nav-section-title">Core</div>
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/></svg>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Investigation</div>
+                <a href="#" class="nav-item" data-page="evidence" id="nav-evidence">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg>
+                    <span>Evidence</span>
+                    <span class="nav-badge" id="evidence-badge">10</span>
+                </a>
+                <a href="#" class="nav-item" data-page="incidents" id="nav-incidents">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg>
+                    <span>Incidents</span>
+                    <span class="nav-badge critical" id="incidents-badge">3</span>
+                </a>
+                <a href="#" class="nav-item" data-page="timeline" id="nav-timeline">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    <span>Timeline</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Threats</div>
+                <a href="#" class="nav-item" data-page="malware" id="nav-malware">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                    <span>Malware</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analysis" id="nav-analysis">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+                    <span>Analysis</span>
+                </a>
+                <a href="#" class="nav-item" data-page="graph" id="nav-graph">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM14 11a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z"/></svg>
+                    <span>Attack Graph</span>
+                    <span class="live-badge" style="margin-left:auto; font-size:10px; background:#ff1744">BETA</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">System</div>
+                <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="activity" id="nav-activity">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3z"/></svg>
+                    <span>Activity Log</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+                    <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name" id="username-display">admin</div>
+                    <div class="user-role">SOC Analyst</div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Logout">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+
+        <!-- Top Header Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="breadcrumb" id="breadcrumb">Dashboard Overview</div>
+                <div class="system-status">
+                    <span class="status-dot pulse" id="status-dot"></span>
+                    <span id="status-text">System Monitoring Active</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="live-clock" id="live-clock"></div>
+                <button class="icon-btn" id="notifBtn" title="Alerts">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+                    <span class="notif-badge" id="notif-count">3</span>
+                </button>
+                <button class="icon-btn" id="refreshBtn" title="Refresh data">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ======== PAGE: DASHBOARD ======== -->
+        <div id="page-dashboard" class="page active">
+            <div class="page-header">
+                <h2 class="page-title">Dashboard Overview</h2>
+                <p class="page-subtitle">Real-time incident monitoring and threat intelligence</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card critical">
+                    <div class="kpi-icon"><svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg></div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-incidents">3</div>
+                        <div class="kpi-label">Active Incidents</div>
+                        <div class="kpi-sub" id="kpi-incidents-sub">2 Require Immediate Action</div>
+                    </div>
+                </div>
+                <div class="kpi-card info">
+                    <div class="kpi-icon"><svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg></div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-evidence">10</div>
+                        <div class="kpi-label">Forensic Artifacts</div>
+                        <div class="kpi-sub" id="kpi-evidence-sub">7 Confirmed Malicious</div>
+                    </div>
+                </div>
+                <div class="kpi-card warning">
+                    <div class="kpi-icon"><svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/></svg></div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-alerts">7</div>
+                        <div class="kpi-label">High-Risk Alerts</div>
+                        <div class="kpi-sub" id="kpi-alerts-sub">4 Critical Severity</div>
+                    </div>
+                </div>
+                <div class="kpi-card danger">
+                    <div class="kpi-icon"><svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z"/></svg></div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-processes">5</div>
+                        <div class="kpi-label">Anomalous Processes</div>
+                        <div class="kpi-sub" id="kpi-processes-sub">Pending Analyst Review</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <span class="card-title">Severity Distribution</span>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+                    <div class="chart-wrap"><canvas id="severityChart"></canvas></div>
+                </div>
+                <div class="card chart-card large">
+                    <div class="card-header">
+                        <span class="card-title">Attack Timeline — Events Over Time</span>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+                    <div class="chart-wrap"><canvas id="timelineChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <!-- Fusion SIEM Row -->
+            <div class="charts-row" style="margin-top: 24px;">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <span class="card-title">Fusion Risk Score</span>
+                        <span class="live-badge" style="background:#8b5cf6">SIEM</span>
+                    </div>
+                    <div class="chart-wrap" style="display:flex; justify-content:center; align-items:center;">
+                        <div class="risk-gauge">
+                            <svg viewBox="0 0 120 70" width="200">
+                                <path d="M10,60 A50,50 0 0,1 110,60" fill="none" stroke="#1f2937" stroke-width="12"/>
+                                <path class="gauge-fill" id="fusion-risk-gauge-path" d="M10,60 A50,50 0 0,1 110,60" fill="none" stroke="#ff1744" stroke-width="12" stroke-dasharray="157" stroke-dashoffset="157"/>
+                            </svg>
+                            <div class="risk-gauge-value" id="fusion-risk-gauge-val">0</div>
+                            <div class="risk-gauge-label">Overall Risk</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card chart-card large">
+                    <div class="card-header">
+                        <span class="card-title">Live Attack Vectors</span>
+                        <span class="live-badge" style="background:#8b5cf6">LIVE</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <iframe src="attack_graph_live.html" width="100%" height="100%" style="border:none; border-radius:8px;"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Events Row -->
+            <div class="card" style="margin-top: 24px; margin-bottom: 24px;">
+                <div class="card-header">
+                    <span class="card-title">Top Fusion Events (Behavioral Detection)</span>
+                </div>
+                <table class="data-table compact">
+                    <thead><tr><th>Attack Phase</th><th>Behavior Sequence</th><th>Confidence</th><th>Severity</th></tr></thead>
+                    <tbody id="fusion-top-events-tbody">
+                        <tr><td colspan="4" style="text-align:center;color:#6b7280">Loading Fusion Data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-row">
+                <!-- Recent Evidence -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Recent Forensic Evidence</span>
+                        <a href="#" class="card-link" data-page="evidence">View All Evidence →</a>
+                    </div>
+                    <table class="data-table compact">
+                        <thead><tr><th>ID</th><th>Source</th><th>Description</th><th>Risk</th><th>Status</th></tr></thead>
+                        <tbody id="recent-evidence-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Active Alerts -->
+                <div class="card alerts-card">
+                    <div class="card-header">
+                        <span class="card-title">Active Alerts</span>
+                        <span class="badge-count" id="alert-count-badge">3</span>
+                    </div>
+                    <div class="alerts-list" id="alerts-list">
+                        <div class="alert-item critical">
+                            <div class="alert-icon"><svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg></div>
+                            <div class="alert-body"><div class="alert-title">Process Injection Detected</div><div class="alert-msg">svchost.exe — fileless DLL injection active</div></div>
+                            <span class="sev-badge critical">CRIT</span>
+                        </div>
+                        <div class="alert-item critical">
+                            <div class="alert-icon"><svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg></div>
+                            <div class="alert-body"><div class="alert-title">C2 Communication Active</div><div class="alert-msg">Beacon to Tor exit node every 60s</div></div>
+                            <span class="sev-badge critical">CRIT</span>
+                        </div>
+                        <div class="alert-item high">
+                            <div class="alert-icon"><svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92z"/></svg></div>
+                            <div class="alert-body"><div class="alert-title">Persistence Mechanism</div><div class="alert-msg">Registry Run key added for auto-start</div></div>
+                            <span class="sev-badge high">HIGH</span>
+                        </div>
+                        <div class="alert-item medium">
+                            <div class="alert-icon"><svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/></svg></div>
+                            <div class="alert-body"><div class="alert-title">Brute Force Attack</div><div class="alert-msg">47 failed logins on Administrator</div></div>
+                            <span class="sev-badge medium">MED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: EVIDENCE MANAGEMENT ======== -->
+        <div id="page-evidence" class="page" style="display:none">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Evidence Management</h2>
+                    <p class="page-subtitle">Search, filter, and analyze collected digital forensic artifacts</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" id="exportEvidenceBtn">
+                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/></svg>
+                        Export JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="card filters-bar">
+                <input type="text" class="filter-input" id="evidenceSearch" placeholder="Search evidence ID, description, MITRE technique, IP...">
+                <select class="filter-select" id="severityFilter">
+                    <option value="">Important (Crit/High/Med)</option>
+                    <option value="all">All Severities (Include Low/Info)</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <select class="filter-select" id="typeFilter">
+                    <option value="">All Types</option>
+                </select>
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Investigating">Investigating</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="False Positive">False Positive</option>
+                </select>
+                <select class="filter-select" id="sortBy">
+                    <option value="timestamp-desc">Newest First</option>
+                    <option value="timestamp-asc">Oldest First</option>
+                    <option value="risk-desc">Risk Score ↓</option>
+                    <option value="risk-asc">Risk Score ↑</option>
+                </select>
+                <div class="filter-results"><span id="evidence-count">0</span> results</div>
+            </div>
+
+            <!-- Evidence Table -->
+            <div class="card table-card">
+                <table class="data-table" id="evidenceTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-col="id">Evidence ID</th>
+                            <th class="sortable" data-col="timestamp">Timestamp</th>
+                            <th>Source</th>
+                            <th>Description</th>
+                            <th class="sortable" data-col="risk_score">Risk Score</th>
+                            <th>MITRE ATT&CK</th>
+                            <th>Related Process/IP</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evidence-tbody"></tbody>
+                </table>
+                <div class="table-empty" id="evidence-empty" style="display:none">
+                    <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20" style="opacity:0.3"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"/></svg>
+                    <p>No evidence matches your filters</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: INCIDENTS ======== -->
+        <div id="page-incidents" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">Incident Investigation</h2>
+                <p class="page-subtitle">Correlated attack timelines and MITRE ATT&CK mapping</p>
+            </div>
+            <div class="incidents-layout">
+                <!-- Incident List -->
+                <div class="card incident-list-card">
+                    <div class="card-header"><span class="card-title">Incidents</span></div>
+                    <div id="incident-list"></div>
+                </div>
+                <!-- Incident Detail -->
+                <div class="incident-detail-panel" id="incident-detail">
+                    <div class="detail-placeholder">
+                        <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20" style="opacity:0.2"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg>
+                        <p>Select an incident to view details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: TIMELINE ======== -->
+        <div id="page-timeline" class="page" style="display:none">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Evidence Timeline</h2>
+                    <p class="page-subtitle">Chronological view of all system events and forensic artifacts</p>
+                </div>
+            </div>
+            <!-- Timeline Filters -->
+            <div class="card filters-bar">
+                <select class="filter-select" id="timelineTypeFilter">
+                    <option value="">All Types</option>
+                    <option value="Application">Application (Event Log)</option>
+                    <option value="System">System</option>
+                    <option value="Suspicious">Suspicious</option>
+                    <option value="Network">Network</option>
+                    <option value="Persistence">Persistence</option>
+                </select>
+                <select class="filter-select" id="timelineSevFilter">
+                    <option value="">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="timeline-container" id="timeline-container"></div>
+        </div>
+
+        <!-- ======== PAGE: MALWARE ======== -->
+        <div id="page-malware" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">Malware &amp; Suspicious Activity</h2>
+                <p class="page-subtitle">Detected threats and behavioral anomalies</p>
+            </div>
+            <div class="threat-grid" id="threat-grid">
+                <div class="threat-card">
+                    <div class="threat-header"><div><div class="threat-title">Trojan.Generic.KD.12345</div><div class="mitre-tag">T1055 — Process Injection</div></div><span class="sev-badge critical">CRITICAL</span></div>
+                    <div class="threat-detail"><span>File:</span> C:\Windows\Temp\svchost.exe</div>
+                    <div class="threat-detail"><span>PID:</span> 4832</div>
+                    <div class="threat-detail"><span>Hash:</span> a7f2e3c9b1d4f856...</div>
+                    <div class="threat-detail"><span>Confidence:</span> 98%</div>
+                    <div class="threat-actions"><button class="btn btn-danger btn-sm">Kill Process</button><button class="btn btn-secondary btn-sm">Quarantine</button></div>
+                </div>
+                <div class="threat-card">
+                    <div class="threat-header"><div><div class="threat-title">Ransomware.Locky.Variant</div><div class="mitre-tag">T1486 — Data Encrypted for Impact</div></div><span class="sev-badge critical">CRITICAL</span></div>
+                    <div class="threat-detail"><span>File:</span> C:\Users\Admin\Downloads\invoice.exe</div>
+                    <div class="threat-detail"><span>PID:</span> 2156</div>
+                    <div class="threat-detail"><span>Hash:</span> b4e8f1a9c2d7...</div>
+                    <div class="threat-detail"><span>Confidence:</span> 95%</div>
+                    <div class="threat-actions"><button class="btn btn-danger btn-sm">Kill Process</button><button class="btn btn-secondary btn-sm">Quarantine</button></div>
+                </div>
+                <div class="threat-card">
+                    <div class="threat-header"><div><div class="threat-title">Suspicious PowerShell Script</div><div class="mitre-tag">T1059 — Command Execution</div></div><span class="sev-badge high">HIGH</span></div>
+                    <div class="threat-detail"><span>File:</span> C:\Temp\update.ps1</div>
+                    <div class="threat-detail"><span>PID:</span> 7824</div>
+                    <div class="threat-detail"><span>Hash:</span> c9d2a4f8e1b3...</div>
+                    <div class="threat-detail"><span>Confidence:</span> 82%</div>
+                    <div class="threat-actions"><button class="btn btn-danger btn-sm">Kill Process</button><button class="btn btn-secondary btn-sm">Quarantine</button></div>
+                </div>
+                <div class="threat-card">
+                    <div class="threat-header"><div><div class="threat-title">Mimikatz Credential Dumper</div><div class="mitre-tag">T1003.001 — LSASS Memory</div></div><span class="sev-badge critical">CRITICAL</span></div>
+                    <div class="threat-detail"><span>File:</span> injector.exe (memory-only)</div>
+                    <div class="threat-detail"><span>PID:</span> 9014</div>
+                    <div class="threat-detail"><span>Hash:</span> d3e9b2f7c4a1...</div>
+                    <div class="threat-detail"><span>Confidence:</span> 99%</div>
+                    <div class="threat-actions"><button class="btn btn-danger btn-sm">Kill Process</button><button class="btn btn-secondary btn-sm">Quarantine</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: ANALYSIS ======== -->
+        <div id="page-analysis" class="page" style="display:none">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Evidence Analysis</h2>
+                    <p class="page-subtitle">AI-powered forensic artifact correlation and deep analysis</p>
+                </div>
+            </div>
+            
+            <div class="card table-card">
+                <table class="data-table" id="analysisTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-col="id">ID</th>
+                            <th class="sortable" data-col="timestamp">Timestamp</th>
+                            <th>Module</th>
+                            <th>Finding / Details</th>
+                            <th class="sortable" data-col="risk_score">Risk Score</th>
+                            <th>Severity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analysis-tbody"></tbody>
+                </table>
+                <div class="table-empty" id="analysis-empty" style="display:none">
+                    <p>No analysis records found.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: ATTACK GRAPH ======== -->
+        <div id="page-graph" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">🕸 Attack Graph</h2>
+                <p class="page-subtitle">Reactive mapping of attack vectors, host persistence, and lateral movement.</p>
+            </div>
+            <div class="card graph-card" style="height: 80vh; padding: 0; overflow: hidden; border: 1px solid var(--border);">
+                <iframe src="attack_graph_live.html" width="100%" height="100%" style="border:none; border-radius:14px; background: transparent;"></iframe>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: REPORTS ======== -->
+        <div id="page-reports" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">Reports &amp; Export</h2>
+                <p class="page-subtitle">Generate and export forensic reports</p>
+            </div>
+            <div class="reports-grid">
+                <div class="card report-card">
+                    <div class="report-icon info"><svg width="28" height="28" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg></div>
+                    <h3>Evidence Report</h3>
+                    <p>Export all collected digital evidence with full details, MITRE mappings, and AI analysis.</p>
+                    <div class="report-stats"><span id="rep-evidence-count">10 items</span></div>
+                    <button class="btn btn-primary" id="exportEvidenceReport">Export as JSON</button>
+                </div>
+                <div class="card report-card">
+                    <div class="report-icon warning"><svg width="28" height="28" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"/></svg></div>
+                    <h3>Incident Report</h3>
+                    <p>Export all incidents with attack timelines, MITRE techniques, and investigation notes.</p>
+                    <div class="report-stats"><span id="rep-incident-count">3 incidents</span></div>
+                    <button class="btn btn-primary" id="exportIncidentReport">Export as JSON</button>
+                </div>
+                <div class="card report-card">
+                    <div class="report-icon critical"><svg width="28" height="28" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg></div>
+                    <h3>Full Forensic PDF</h3>
+                    <p>Generate a comprehensive forensic report with system info, pipeline timing, per-phase breakdown, threat summary, and executive recommendations.</p>
+                    <div class="report-stats"><span>System Info + All Phases + Evidence Manifest</span></div>
+                    <button class="btn btn-primary" id="exportPDF">Export as PDF</button>
+                </div>
+            </div>
+            <div class="card" style="margin-top:24px">
+                <div class="card-header"><span class="card-title">Investigation Summary</span></div>
+                <table class="data-table" id="summary-table">
+                    <thead><tr><th>Category</th><th>Total</th><th>Critical</th><th>High</th><th>Status</th></tr></thead>
+                    <tbody id="summary-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: ACTIVITY LOG ======== -->
+        <div id="page-activity" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">Activity Log</h2>
+                <p class="page-subtitle">Audit trail of all admin actions and system events</p>
+            </div>
+            <div class="card table-card">
+                <table class="data-table" id="activity-table">
+                    <thead><tr><th>Timestamp (UTC)</th><th>Action</th><th>Detail</th><th>IP Address</th></tr></thead>
+                    <tbody id="activity-tbody"></tbody>
+                </table>
+                <div class="table-empty" id="activity-empty" style="display:none"><p>No activity recorded yet</p></div>
+            </div>
+        </div>
+
+        <!-- ======== PAGE: SETTINGS ======== -->
+        <div id="page-settings" class="page" style="display:none">
+            <div class="page-header">
+                <h2 class="page-title">Settings</h2>
+                <p class="page-subtitle">Platform configuration and security settings</p>
+            </div>
+            <div class="settings-grid">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Change Password</span></div>
+                    <form id="changePasswordForm" class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-input" id="currentPwd" placeholder="Enter current password" autocomplete="current-password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" id="newPwd" placeholder="Min 8 characters" autocomplete="new-password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-input" id="confirmPwd" placeholder="Repeat new password" autocomplete="new-password">
+                        </div>
+                        <div class="form-msg" id="pwd-msg"></div>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Platform Information</span></div>
+                    <div class="info-list">
+                        <div class="info-item"><span>Platform</span><strong>AEGIS CyberShield v2.0</strong></div>
+                        <div class="info-item"><span>Backend</span><strong>Python Flask</strong></div>
+                        <div class="info-item"><span>Auth</span><strong>Session + bcrypt</strong></div>
+                        <div class="info-item"><span>CSRF Protection</span><strong>Enabled</strong></div>
+                        <div class="info-item"><span>Session Duration</span><strong>60 minutes</strong></div>
+                        <div class="info-item"><span>Brute Force Lock</span><strong>5 attempts / 5 min</strong></div>
+                        <div class="info-item"><span>Activity Logging</span><strong>Enabled (last 500)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============ EVIDENCE DETAIL MODAL ============ -->
+<div class="modal-overlay" id="evidenceModal" style="display:none">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" id="modal-ev-id">EV-001</div>
+                <div class="modal-subtitle" id="modal-ev-desc">Evidence Description</div>
+            </div>
+            <button class="modal-close" id="closeModal">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/></svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <!-- Meta Row -->
+            <div class="modal-meta-row">
+                <div class="meta-chip"><span>Source</span><strong id="modal-source"></strong></div>
+                <div class="meta-chip"><span>Timestamp</span><strong id="modal-timestamp"></strong></div>
+                <div class="meta-chip"><span>Risk Score</span><strong id="modal-risk" class="risk-value"></strong></div>
+                <div class="meta-chip"><span>MITRE</span><strong id="modal-mitre"></strong></div>
+                <div class="meta-chip"><span>Status</span><strong id="modal-status-chip"></strong></div>
+            </div>
+
+            <!-- Tags -->
+            <div class="modal-section">
+                <div class="section-title">Tags</div>
+                <div class="tag-list" id="modal-tags"></div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="raw">Raw Log</button>
+                <button class="tab-btn" data-tab="parsed">Parsed Fields</button>
+                <button class="tab-btn" data-tab="ai">AI Analysis</button>
+                <button class="tab-btn" data-tab="remediation">Remediation</button>
+            </div>
+
+            <div class="tab-content active" id="tab-raw">
+                <pre class="raw-log" id="modal-raw-log"></pre>
+            </div>
+            <div class="tab-content" id="tab-parsed" style="display:none">
+                <table class="parsed-table" id="modal-parsed-table">
+                    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+                    <tbody id="modal-parsed-tbody"></tbody>
+                </table>
+            </div>
+            <div class="tab-content" id="tab-ai" style="display:none">
+                <div class="risk-gauge-wrap">
+                    <div class="risk-gauge">
+                        <svg viewBox="0 0 120 70" width="200">
+                            <path d="M10,60 A50,50 0 0,1 110,60" fill="none" stroke="#1f2937" stroke-width="12"/>
+                            <path class="gauge-fill" id="modal-gauge-path" d="M10,60 A50,50 0 0,1 110,60" fill="none" stroke="#ff1744" stroke-width="12" stroke-dasharray="157" stroke-dashoffset="157"/>
+                        </svg>
+                        <div class="risk-gauge-value" id="modal-risk-gauge">0</div>
+                        <div class="risk-gauge-label">Risk Score</div>
+                    </div>
+                </div>
+                <div class="ai-explanation-box" id="modal-ai-explanation"></div>
+            </div>
+            <div class="tab-content" id="tab-remediation" style="display:none">
+                <ol class="remediation-list" id="modal-remediation"></ol>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="modal-export-json">Export as JSON</button>
+            <button class="btn btn-secondary" id="closeModalBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Panel -->
+<div class="notif-panel" id="notifPanel" style="display:none">
+    <div class="notif-header"><span>Notifications</span><button class="notif-close" id="closeNotif">✕</button></div>
+    <div class="notif-list" id="notif-list">
+        <div class="notif-item critical"><div class="notif-dot"></div><div><div class="notif-title">Critical: Process Injection</div><div class="notif-time">2 min ago</div></div></div>
+        <div class="notif-item high"><div class="notif-dot"></div><div><div class="notif-title">High: C2 Beaconing Active</div><div class="notif-time">5 min ago</div></div></div>
+        <div class="notif-item medium"><div class="notif-dot"></div><div><div class="notif-title">Medium: Brute Force Attempt</div><div class="notif-time">12 min ago</div></div></div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+<script src="dashboard.js?v=20260507a"></script>
+</body>
+</html>

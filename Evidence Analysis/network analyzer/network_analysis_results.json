@@ -1,0 +1,714 @@
+{
+  "analysis_time": "2026-05-09T03:25:57.675664+00:00",
+  "total_connections": 172,
+  "total_unique_ips": 20,
+  "suspicious_ip_count": 20,
+  "critical_count": 0,
+  "high_count": 0,
+  "suspicious_ips": [
+    {
+      "ip": "127.0.0.1",
+      "country": "Unknown",
+      "processes": [
+        "agent-manager.exe",
+        "splunkd.exe",
+        "ipfsvc.exe",
+        "TeamViewer_Service.exe",
+        "WUDFHost.exe",
+        "mongod.exe",
+        "TeamViewer.exe",
+        "identity.exe",
+        "compsup.exe"
+      ],
+      "total_connections": 57,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [
+        5939,
+        8089,
+        8191,
+        49681,
+        49682,
+        49688,
+        49689,
+        49713,
+        49714,
+        49730,
+        49732,
+        49733,
+        49744,
+        49747,
+        49749,
+        50236,
+        50269,
+        50272,
+        50273,
+        50279,
+        50349,
+        54121,
+        54122,
+        55526,
+        55527,
+        56012,
+        56013,
+        56451,
+        56465,
+        57594,
+        57595,
+        57876,
+        57879,
+        60642,
+        61359,
+        61719,
+        62750,
+        63144,
+        63718
+      ],
+      "protocols": {
+        "TCP": 57
+      },
+      "flags": [
+        "high_connection_count",
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [
+        "High Volume / Brute-force / Scanning"
+      ],
+      "risk_score": 10,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "102.132.103.60",
+      "country": "Unknown",
+      "processes": [
+        "msedgewebview2.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [
+        5222
+      ],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "104.18.39.21",
+      "country": "Unknown",
+      "processes": [
+        "ChatGPT.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "104.18.4.247",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 2,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 2
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "104.199.65.9",
+      "country": "Unknown",
+      "processes": [
+        "Spotify.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [
+        4070
+      ],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "162.159.130.233",
+      "country": "Unknown",
+      "processes": [
+        "Discord.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "162.159.136.234",
+      "country": "Unknown",
+      "processes": [
+        "Discord.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "167.82.21.91",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "199.232.214.248",
+      "country": "Unknown",
+      "processes": [
+        "Spotify.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "20.79.107.7",
+      "country": "Unknown",
+      "processes": [
+        "TeamViewer.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "23.7.245.170",
+      "country": "Unknown",
+      "processes": [
+        "Spotify.exe"
+      ],
+      "total_connections": 2,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 2
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "34.120.52.64",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 2,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 2
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "34.141.162.52",
+      "country": "Unknown",
+      "processes": [
+        "TeamViewer_Service.exe"
+      ],
+      "total_connections": 2,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 2
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "35.186.224.24",
+      "country": "Unknown",
+      "processes": [
+        "Spotify.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "35.186.224.33",
+      "country": "Unknown",
+      "processes": [
+        "Spotify.exe"
+      ],
+      "total_connections": 2,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 2
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "35.195.81.93",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "52.110.15.206",
+      "country": "Unknown",
+      "processes": [
+        "explorer.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "52.110.15.211",
+      "country": "Unknown",
+      "processes": [
+        "explorer.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "54.77.118.11",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    },
+    {
+      "ip": "64.233.184.188",
+      "country": "Unknown",
+      "processes": [
+        "chrome.exe"
+      ],
+      "total_connections": 1,
+      "long_lived_conn": 0,
+      "bytes_out": 0,
+      "bytes_out_fmt": "0.0 B",
+      "bytes_in": 0,
+      "bytes_in_fmt": "0.0 B",
+      "unique_ports": [
+        5228
+      ],
+      "protocols": {
+        "TCP": 1
+      },
+      "flags": [
+        "unknown_country"
+      ],
+      "beaconing": false,
+      "beacon_interval_sec": 0.0,
+      "beacon_cv": 0.0,
+      "possible_exfiltration": false,
+      "possible_c2": false,
+      "threat_types": [],
+      "risk_score": 0,
+      "severity": "LOW",
+      "first_seen": "2026-05-09T05:28:43.528781",
+      "last_seen": "2026-05-09T05:28:43.528781"
+    }
+  ],
+  "c2_processes": [],
+  "port_analysis": {
+    "suspicious_ports_used": {},
+    "port_scanners": {
+      "127.0.0.1": [
+        5939,
+        8089,
+        8191,
+        49681,
+        49682,
+        49688,
+        49689,
+        49713,
+        49714,
+        49730,
+        49732,
+        49733,
+        49744,
+        49747,
+        49749,
+        50236,
+        50269,
+        50272,
+        50273,
+        50279,
+        50349,
+        54121,
+        54122,
+        55526,
+        55527,
+        56012,
+        56013,
+        56451,
+        56465,
+        57594,
+        57595,
+        57876,
+        57879,
+        60642,
+        61359,
+        61719,
+        62750,
+        63144,
+        63718
+      ]
+    }
+  }
+}

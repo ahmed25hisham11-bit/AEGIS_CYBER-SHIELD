@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AEGIS Forensic Report</title>
+<style>
+    @page {
+        size: A4;
+        margin: 2cm 1.5cm 2.5cm 1.5cm;
+    }
+    #footer {
+        position: fixed;
+        bottom: -1.5cm;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 8pt;
+        color: #6b7280;
+        font-family: 'Helvetica', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Helvetica', 'Arial', sans-serif;
+        font-size: 10pt;
+        color: #1f2937;
+        line-height: 1.5;
+        background: #fff;
+    }
+
+    /* --- Cover Header --- */
+    .cover-header {
+        text-align: center;
+        padding: 30px 0 20px;
+        border-bottom: 3px solid #0ea5e9;
+        margin-bottom: 24px;
+    }
+    .cover-header .logo-text {
+        font-size: 32pt;
+        font-weight: 800;
+        color: #0ea5e9;
+        letter-spacing: 6px;
+    }
+    .cover-header .subtitle {
+        font-size: 13pt;
+        color: #475569;
+        margin-top: 4px;
+    }
+    .cover-header .report-type {
+        font-size: 16pt;
+        font-weight: 700;
+        color: #1e293b;
+        margin-top: 14px;
+        padding: 8px 24px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        display: inline-block;
+        border-radius: 4px;
+    }
+    .cover-header .classification {
+        margin-top: 10px;
+        font-size: 9pt;
+        color: #dc2626;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    /* --- Section headers --- */
+    h2 {
+        font-size: 14pt;
+        font-weight: 700;
+        color: #0369a1;
+        border-bottom: 2px solid #0ea5e9;
+        padding-bottom: 4px;
+        margin: 24px 0 12px;
+    }
+    h3 {
+        font-size: 11pt;
+        font-weight: 600;
+        color: #334155;
+        margin: 14px 0 6px;
+    }
+
+    /* --- Tables --- */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 16px;
+        font-size: 9pt;
+    }
+    th {
+        background: #0ea5e9;
+        color: #fff;
+        text-align: left;
+        padding: 6px 10px;
+        font-weight: 600;
+        font-size: 8.5pt;
+    }
+    td {
+        padding: 5px 10px;
+        border-bottom: 1px solid #e5e7eb;
+        vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .info-table td:first-child { font-weight: 600; color: #475569; width: 35%; }
+
+    /* --- Severity badges --- */
+    .sev { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8pt; font-weight: 700; color: #fff; }
+    .sev-critical { background: #dc2626; }
+    .sev-high { background: #ea580c; }
+    .sev-medium { background: #d97706; }
+    .sev-low { background: #16a34a; }
+
+    /* --- Status badges --- */
+    .status-pass { color: #16a34a; font-weight: 700; }
+    .status-fail { color: #dc2626; font-weight: 700; }
+    .status-skip { color: #d97706; font-weight: 700; }
+
+    /* --- Risk gauge (simple bar) --- */
+    .risk-bar-container {
+        display: inline-block;
+        width: 200px;
+        height: 18px;
+        background: #e5e7eb;
+        border-radius: 9px;
+        overflow: hidden;
+        vertical-align: middle;
+    }
+    .risk-bar-fill {
+        height: 100%;
+        border-radius: 9px;
+        transition: width 0.3s;
+    }
+    .risk-val { font-weight: 700; margin-left: 8px; font-size: 14pt; }
+
+    /* --- Phase box --- */
+    .phase-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        background: #fafbfc;
+        page-break-inside: avoid;
+    }
+    .phase-box .phase-name {
+        font-weight: 700;
+        font-size: 10.5pt;
+        color: #0369a1;
+    }
+    .phase-box .phase-meta {
+        font-size: 8.5pt;
+        color: #6b7280;
+        margin-top: 2px;
+    }
+    .phase-stats {
+        margin-top: 4px;
+        font-size: 9pt;
+    }
+
+    /* --- Executive summary --- */
+    .exec-summary {
+        border-left: 4px solid #0ea5e9;
+        padding: 12px 16px;
+        background: #f0f9ff;
+        margin: 12px 0;
+        font-size: 10pt;
+    }
+
+    /* --- Footer --- */
+    .report-footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 8pt;
+        color: #9ca3af;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 10px;
+    }
+
+    .page-break { page-break-before: always; }
+
+    /* --- Findings truncate --- */
+    .truncate-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div id="footer">
+    AEGIS Forensic Report — Page <pdf:pagenumber> of <pdf:pagecount>
+</div>
+
+<!-- ============== COVER HEADER ============== -->
+<div class="cover-header">
+    <div class="logo-text">⚡ AEGIS</div>
+    <div class="subtitle">AI-Powered XDR &amp; Digital Forensics Platform</div>
+    <div class="report-type">FORENSIC INVESTIGATION REPORT</div>
+    <div class="classification">CONFIDENTIAL — FOR OFFICIAL USE ONLY</div>
+</div>
+
+<!-- ============== 1. CASE INFORMATION ============== -->
+<h2>1. Case Information</h2>
+<table class="info-table">
+    <tr><td>Report Generated</td><td>{{ report_date }}</td></tr>
+    <tr><td>Case ID</td><td>AEGIS-{{ report_date[:10] | replace('-','') }}-001</td></tr>
+    <tr><td>Examiner</td><td>{{ pipeline.system_info.username | default('N/A') }}</td></tr>
+    <tr><td>Platform Version</td><td>AEGIS CyberShield v2.0</td></tr>
+</table>
+
+<!-- ============== 2. SYSTEM UNDER INVESTIGATION ============== -->
+<h2>2. System Under Investigation</h2>
+<table class="info-table">
+    <tr><td>Hostname</td><td>{{ pipeline.system_info.hostname | default('N/A') }}</td></tr>
+    <tr><td>Operating System</td><td>{{ pipeline.system_info.os | default('N/A') }}</td></tr>
+    <tr><td>Architecture</td><td>{{ pipeline.system_info.architecture | default('N/A') }}</td></tr>
+    <tr><td>CPU</td><td>{{ pipeline.system_info.cpu | default('N/A') }}</td></tr>
+    <tr><td>RAM</td><td>{{ pipeline.system_info.ram_gb | default('N/A') }} GB</td></tr>
+    <tr><td>IP Address</td><td>{{ pipeline.system_info.ip_address | default('N/A') }}</td></tr>
+    <tr><td>Logged-in User</td><td>{{ pipeline.system_info.username | default('N/A') }}</td></tr>
+</table>
+
+<!-- ============== 3. PIPELINE EXECUTION SUMMARY ============== -->
+<h2>3. Pipeline Execution Summary</h2>
+<table class="info-table">
+    <tr><td>Pipeline Start</td><td>{{ pipeline.pipeline_start | default('N/A') }}</td></tr>
+    <tr><td>Pipeline End</td><td>{{ pipeline.pipeline_end | default('N/A') }}</td></tr>
+    <tr>
+        <td>Total Duration</td>
+        <td>
+            {% if pipeline.duration_seconds is defined %}
+                {{ (pipeline.duration_seconds // 60) }}m {{ (pipeline.duration_seconds % 60) }}s
+            {% else %}
+                N/A
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td>Overall Status</td>
+        <td>
+            {% if total_failed == 0 %}
+                <span class="status-pass">✔ ALL PHASES PASSED</span>
+            {% else %}
+                <span class="status-fail">✖ {{ total_failed }} FAILURE(S) DETECTED</span>
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<!-- ============== 4. PER-PHASE BREAKDOWN ============== -->
+<h2>4. Per-Phase Breakdown</h2>
+
+{% for phase in pipeline.phases | default([]) %}
+<div class="phase-box">
+    <div class="phase-name">{{ phase.name }}</div>
+    <div class="phase-meta">
+        Duration: {{ (phase.duration_seconds // 60) }}m {{ (phase.duration_seconds % 60) }}s
+        &nbsp;|&nbsp; {{ phase.start[:19] }} → {{ phase.end[:19] }}
+    </div>
+    {% if phase.stats %}
+    <div class="phase-stats">
+        <span class="status-pass">✔ {{ phase.stats.passed | default(0) }} passed</span> &nbsp;
+        {% if phase.stats.failed | default(0) > 0 %}
+            <span class="status-fail">✖ {{ phase.stats.failed }} failed</span> &nbsp;
+        {% endif %}
+        {% if phase.stats.skipped | default(0) > 0 %}
+            <span class="status-skip">⊘ {{ phase.stats.skipped }} skipped</span>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% if not pipeline.phases %}
+<p style="color: #6b7280; font-style: italic;">No phase timing data available. Run the full pipeline to generate timing metadata.</p>
+{% endif %}
+
+<!-- ============== 5. THREAT SUMMARY ============== -->
+<div class="page-break"></div>
+<h2>5. Threat Summary</h2>
+
+<h3>5.1 Severity Distribution</h3>
+<table>
+    <thead>
+        <tr><th>Severity</th><th>Count</th><th>Percentage</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><span class="sev sev-critical">CRITICAL</span></td><td>{{ sev_counts.critical }}</td><td>{{ sev_pct.critical }}%</td></tr>
+        <tr><td><span class="sev sev-high">HIGH</span></td><td>{{ sev_counts.high }}</td><td>{{ sev_pct.high }}%</td></tr>
+        <tr><td><span class="sev sev-medium">MEDIUM</span></td><td>{{ sev_counts.medium }}</td><td>{{ sev_pct.medium }}%</td></tr>
+        <tr><td><span class="sev sev-low">LOW</span></td><td>{{ sev_counts.low }}</td><td>{{ sev_pct.low }}%</td></tr>
+        <tr style="font-weight:700"><td>TOTAL</td><td>{{ sev_counts.total }}</td><td>100%</td></tr>
+    </tbody>
+</table>
+
+<h3>5.2 Top Critical & High Findings</h3>
+{% if top_findings %}
+<table>
+    <thead>
+        <tr><th>#</th><th>Source</th><th>Description</th><th>Severity</th><th>Risk Score</th></tr>
+    </thead>
+    <tbody>
+        {% for f in top_findings[:20] %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ f.source | default(f.module | default('—')) }}</td>
+            <td class="truncate-cell">{{ f.description | default(f.finding | default('—')) }}</td>
+            <td><span class="sev sev-{{ f.severity }}">{{ f.severity | upper }}</span></td>
+            <td>{{ f.risk_score | default(0) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="color: #16a34a; font-weight: 600;">✔ No critical or high-severity findings detected.</p>
+{% endif %}
+
+<h3>5.3 Incidents Summary</h3>
+<table>
+    <thead>
+        <tr><th>Incident</th><th>Affected Host</th><th>Severity</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        {% for inc in incidents[:15] %}
+        <tr>
+            <td>{{ inc.title | default('Incident ' ~ loop.index) }}</td>
+            <td>{{ inc.affected_host | default('—') }}</td>
+            <td><span class="sev sev-{{ inc.severity | default('low') }}">{{ inc.severity | default('low') | upper }}</span></td>
+            <td>{{ inc.status | default('Open') }}</td>
+        </tr>
+        {% endfor %}
+        {% if not incidents %}
+        <tr><td colspan="4" style="text-align:center; color:#6b7280;">No incidents recorded.</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<!-- ============== 6. EXECUTIVE SUMMARY ============== -->
+<h2>6. Executive Summary</h2>
+<div class="exec-summary">
+    <strong>Overall Risk Assessment:</strong>
+    {% if sev_counts.critical > 0 %}
+        <span style="color:#dc2626; font-weight:700;">CRITICAL</span> — Immediate action required.
+    {% elif sev_counts.high > 0 %}
+        <span style="color:#ea580c; font-weight:700;">HIGH</span> — Significant threats detected; investigation recommended.
+    {% elif sev_counts.medium > 0 %}
+        <span style="color:#d97706; font-weight:700;">MEDIUM</span> — Some anomalies detected; monitor closely.
+    {% else %}
+        <span style="color:#16a34a; font-weight:700;">LOW</span> — No significant threats detected.
+    {% endif %}
+    <br><br>
+
+    <strong>Key Findings:</strong><br>
+    • Total evidence artifacts collected: <strong>{{ evidence | length }}</strong><br>
+    • Total incidents detected: <strong>{{ incidents | length }}</strong><br>
+    • Critical findings: <strong>{{ sev_counts.critical }}</strong> &nbsp;|&nbsp;
+      High findings: <strong>{{ sev_counts.high }}</strong> &nbsp;|&nbsp;
+      Medium findings: <strong>{{ sev_counts.medium }}</strong><br>
+    {% if pipeline.phases %}
+    • Pipeline phases executed: <strong>{{ pipeline.phases | length }}</strong><br>
+    • Total analysis duration: <strong>{{ (pipeline.duration_seconds // 60) }}m {{ (pipeline.duration_seconds % 60) }}s</strong><br>
+    {% endif %}
+
+    <br>
+    <strong>Recommendations:</strong><br>
+    {% if sev_counts.critical > 0 %}
+    • <span style="color:#dc2626;">Isolate affected hosts immediately and begin incident containment.</span><br>
+    • Preserve all volatile evidence before remediation.<br>
+    • Engage threat hunting team for lateral movement analysis.<br>
+    {% elif sev_counts.high > 0 %}
+    • Review all high-severity findings and validate whether they are true positives.<br>
+    • Monitor network traffic for C2 communications.<br>
+    • Update endpoint detection signatures.<br>
+    {% else %}
+    • Continue regular monitoring and periodic scans.<br>
+    • Maintain updated threat intelligence feeds.<br>
+    {% endif %}
+</div>
+
+<!-- ============== 7. APPENDIX ============== -->
+<div class="page-break"></div>
+<h2>7. Appendix — Evidence Manifest</h2>
+<p style="font-size:8.5pt; color:#6b7280; margin-bottom:8px;">
+    Showing top {{ [evidence | length, 50] | min }} of {{ evidence | length }} total evidence artifacts.
+</p>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Source</th><th>Description</th><th>Severity</th></tr>
+    </thead>
+    <tbody>
+        {% for e in evidence[:50] %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.source | default('—') }}</td>
+            <td class="truncate-cell">{{ e.description | default('—') }}</td>
+            <td><span class="sev sev-{{ e.severity | default('low') }}">{{ e.severity | default('low') | upper }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- ============== FOOTER ============== -->
+<div class="report-footer">
+    Generated by <strong>AEGIS CyberShield v2.0</strong> — AI-Powered XDR &amp; Digital Forensics Platform<br>
+    Report Date: {{ report_date }} &nbsp;|&nbsp; This report is auto-generated and confidential.
+</div>
+
+</body>
+</html>

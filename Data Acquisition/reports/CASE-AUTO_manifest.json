@@ -1,0 +1,211 @@
+{
+  "document_type": "Acquisition Manifest",
+  "aegis_version": "AEGIS-DataAcq-1.0",
+  "case_number": "CASE-AUTO",
+  "examiner_name": "Automated",
+  "examiner_org": "AEGIS Lab",
+  "acquisition_type": "Live",
+  "target_system": {
+    "hostname": "DESKTOP-1G05KO4",
+    "ip_address": "192.168.1.6",
+    "os": "Windows",
+    "os_version": "10.0.26100",
+    "architecture": "AMD64"
+  },
+  "created_at": "2026-05-09T05:27:39.643375",
+  "finalized_at": "2026-05-09T05:54:23.152285",
+  "summary": {
+    "total_collectors": 10,
+    "success": 10,
+    "failed": 0,
+    "skipped": 0,
+    "total_data_bytes": 40980561,
+    "total_data_human": "39.1 MB",
+    "acquisition_confidence": 100.0,
+    "overall_status": "COMPLETE",
+    "failed_artifacts": [],
+    "critical_missing": []
+  },
+  "artifacts": [
+    {
+      "evidence_id": "AEGIS-EVID-0001",
+      "collector_name": "Running Processes",
+      "phase": "volatile",
+      "status": "SUCCESS",
+      "importance": "HIGH",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\Running Processes\\cache\\process_running.json",
+      "registered_at": "2026-05-09T05:28:43.604129",
+      "sha256": "2ad1b4f7232db089f52a53999bbefa705ff94e1a866359e0401eeb32f113f4fb",
+      "md5": "1fda7f9bb9ab6f7859254544d84da046",
+      "file_size_bytes": 313584,
+      "file_size_human": "306.2 KB",
+      "last_modified": "2026-05-09T05:28:43.572394",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "VOLATILE"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0002",
+      "collector_name": "Network Connections",
+      "phase": "volatile",
+      "status": "SUCCESS",
+      "importance": "MEDIUM",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\Network Connections\\external_connections.json",
+      "registered_at": "2026-05-09T05:28:43.998542",
+      "sha256": null,
+      "md5": null,
+      "file_size_bytes": null,
+      "file_size_human": null,
+      "last_modified": null,
+      "file_exists": false,
+      "extra": {
+        "evidence_type": "NETWORK"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0003",
+      "collector_name": "RAM Dump",
+      "phase": "volatile",
+      "status": "SUCCESS",
+      "importance": "CRITICAL",
+      "output_file": null,
+      "registered_at": "2026-05-09T05:30:37.025087",
+      "sha256": null,
+      "md5": null,
+      "file_size_bytes": null,
+      "file_size_human": null,
+      "last_modified": null,
+      "file_exists": false,
+      "extra": {
+        "evidence_type": "MEMORY"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0004",
+      "collector_name": "Event Logs / Syslogs",
+      "phase": "semi-volatile",
+      "status": "SUCCESS",
+      "importance": "MEDIUM",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\Event_Logs_Syslogs\\event_logs\\windows_event_logs.json",
+      "registered_at": "2026-05-09T05:30:37.476572",
+      "sha256": null,
+      "md5": null,
+      "file_size_bytes": null,
+      "file_size_human": null,
+      "last_modified": null,
+      "file_exists": false,
+      "extra": {
+        "evidence_type": "SYSTEM"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0005",
+      "collector_name": "Registry (Windows)",
+      "phase": "semi-volatile",
+      "status": "SUCCESS",
+      "importance": "MEDIUM",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\Registry (Windows)\\cache\\windows_registry.json",
+      "registered_at": "2026-05-09T05:31:37.838838",
+      "sha256": "16619cb561e7104634c85205ddd2eb1843703539f784ea4df52a3a63e9b3b533",
+      "md5": "dd92df3a7318439405c8474b0ee7edfa",
+      "file_size_bytes": 635985,
+      "file_size_human": "621.1 KB",
+      "last_modified": "2026-05-09T05:31:37.816479",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "SYSTEM"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0006",
+      "collector_name": "System Information",
+      "phase": "non-volatile",
+      "status": "SUCCESS",
+      "importance": "LOW",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\System information\\cache\\system_security_info.json",
+      "registered_at": "2026-05-09T05:31:38.734599",
+      "sha256": "cb9d97f5c3dca18ac4ee0b7b0b54f85f544d0f6b25befbbea27633ef119d75ee",
+      "md5": "3e668084c616f62e1805bb0599e542dd",
+      "file_size_bytes": 1956,
+      "file_size_human": "1.9 KB",
+      "last_modified": "2026-05-09T05:31:38.707911",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "SYSTEM"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0007",
+      "collector_name": "Browser History",
+      "phase": "non-volatile",
+      "status": "SUCCESS",
+      "importance": "LOW",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\Browser History\\cache\\browser_history.json",
+      "registered_at": "2026-05-09T05:32:53.385322",
+      "sha256": "9b42c125df40c56cf40b486c292678de342f8690bba6201ce0712409d769515c",
+      "md5": "98bbd67911a7e2a597d35be3f8325905",
+      "file_size_bytes": 6923429,
+      "file_size_human": "6.6 MB",
+      "last_modified": "2026-05-09T05:32:53.332150",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "APPLICATION"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0008",
+      "collector_name": "File Hashes",
+      "phase": "non-volatile",
+      "status": "SUCCESS",
+      "importance": "LOW",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\File Hashes\\scan_results.json",
+      "registered_at": "2026-05-09T05:50:58.836592",
+      "sha256": "e847ebec4b8e52cddd9a0c0a0ea1169cd31652ea755b6678d9a1899f7ae20e0e",
+      "md5": "72596099d745547705f6ac7054ee2096",
+      "file_size_bytes": 10997476,
+      "file_size_human": "10.5 MB",
+      "last_modified": "2026-05-09T05:50:58.708136",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "STORAGE"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0009",
+      "collector_name": "File System Inventory",
+      "phase": "non-volatile",
+      "status": "SUCCESS",
+      "importance": "MEDIUM",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\File System\\cache\\file_inventory.json",
+      "registered_at": "2026-05-09T05:54:22.140945",
+      "sha256": "107d7e1fd0532d356f81d2d6f4dfddb3676fd154037602a9f87508b23eabfe97",
+      "md5": "05b1f0e2d32c710b2681e23a8da6c620",
+      "file_size_bytes": 22085520,
+      "file_size_human": "21.1 MB",
+      "last_modified": "2026-05-09T05:54:22.009269",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "STORAGE"
+      }
+    },
+    {
+      "evidence_id": "AEGIS-EVID-0010",
+      "collector_name": "Deleted Files Detection",
+      "phase": "non-volatile",
+      "status": "SUCCESS",
+      "importance": "LOW",
+      "output_file": "D:\\Ahmed\\universty_final level\\graduation project\\ahmed\\AEGIS\\AEGIS\\AEGIS final\\Digital Evidence\\File System\\cache\\deleted_files.json",
+      "registered_at": "2026-05-09T05:54:23.144979",
+      "sha256": "1d85424d491f3e558dc1909efddd033273d167a0c69ed0d31e8d40d4d5369850",
+      "md5": "0b5bd6d471e9082029c98008edb61e98",
+      "file_size_bytes": 22611,
+      "file_size_human": "22.1 KB",
+      "last_modified": "2026-05-09T05:54:23.113133",
+      "file_exists": true,
+      "extra": {
+        "evidence_type": "STORAGE"
+      }
+    }
+  ]
+}

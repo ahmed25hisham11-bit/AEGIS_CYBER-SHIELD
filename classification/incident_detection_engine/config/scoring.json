@@ -1,0 +1,109 @@
+{
+    "indicator_weights": {
+        "ai_malware_detected": 90,
+        "powershell_encoded": 35,
+        "payload_download": 40,
+        "persistence_added": 30,
+        "registry_autorun": 28,
+        "scheduled_task": 25,
+        "cron_job": 22,
+        "service_created": 25,
+        "lsass_access": 50,
+        "mimikatz_execution": 60,
+        "credential_dumping_tool": 55,
+        "large_outbound_traffic": 38,
+        "dns_tunneling": 45,
+        "reverse_shell": 55,
+        "archive_created": 20,
+        "shadow_copy_deleted": 60,
+        "mass_file_rename": 55,
+        "high_entropy_file": 20,
+        "admin_privilege_granted": 30,
+        "failed_login": 10,
+        "successful_login": 5,
+        "port_scan": 18,
+        "smb_connection": 15,
+        "rdp_connection": 12,
+        "log_clearing": 45,
+        "command_injection": 32,
+        "suspicious_process_execution": 35,
+        "suspicious_browser_search": 20,
+        "suspicious_file_download_url": 30,
+        "encoded_command": 28,
+        "powershell_execution": 18,
+        "account_enumeration": 10,
+        "registry_modification": 18,
+        "file_deletion": 15,
+        "external_connection": 8,
+        "startup_registry_modification": 32
+    },
+    "scenario_completion_bonus": {
+        "description": "Bonus score added per matched scenario stage beyond the minimum",
+        "per_extra_stage": 10
+    },
+    "scenario_completion_weight": {
+        "description": "Multiplier applied to base_score based on how complete the scenario is (0.0 to 1.0 ratio)",
+        "weight": 0.4
+    },
+    "correlated_event_bonus": {
+        "description": "Flat bonus for each correlated indicator event beyond the first",
+        "per_event": 3,
+        "cap": 20
+    },
+    "multi_indicator_bonus": {
+        "description": "Score multiplier when N or more distinct indicator types are present",
+        "thresholds": [
+            {
+                "min_distinct_types": 2,
+                "multiplier": 1.10
+            },
+            {
+                "min_distinct_types": 3,
+                "multiplier": 1.25
+            },
+            {
+                "min_distinct_types": 4,
+                "multiplier": 1.40
+            },
+            {
+                "min_distinct_types": 5,
+                "multiplier": 1.60
+            },
+            {
+                "min_distinct_types": 6,
+                "multiplier": 1.80
+            }
+        ]
+    },
+    "recency_decay": {
+        "description": "Score multiplier based on the age of the oldest matched indicator",
+        "decay_steps": [
+            {
+                "max_age_seconds": 60,
+                "multiplier": 1.00
+            },
+            {
+                "max_age_seconds": 300,
+                "multiplier": 0.95
+            },
+            {
+                "max_age_seconds": 900,
+                "multiplier": 0.88
+            },
+            {
+                "max_age_seconds": 1800,
+                "multiplier": 0.80
+            },
+            {
+                "max_age_seconds": 3600,
+                "multiplier": 0.72
+            }
+        ],
+        "default_multiplier": 0.65
+    },
+    "confidence_normalization": {
+        "description": "Caps and normalises the final raw score to a 0–100 confidence band",
+        "cap": 100,
+        "min": 0
+    }
+}

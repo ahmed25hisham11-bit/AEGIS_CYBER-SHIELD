@@ -1,0 +1,16 @@
+{
+  "case_number": "CASE-AUTO",
+  "examiner_name": "Automated",
+  "examiner_org": "AEGIS Lab",
+  "acquisition_type": "Live",
+  "notes": "Automated acquisition run",
+  "session_start": "2026-05-09T05:27:39.642364",
+  "target_system": {
+    "hostname": "DESKTOP-1G05KO4",
+    "ip_address": "192.168.1.6",
+    "os": "Windows",
+    "os_version": "10.0.26100",
+    "architecture": "AMD64"
+  },
+  "aegis_version": "AEGIS-DataAcq-1.0"
+}

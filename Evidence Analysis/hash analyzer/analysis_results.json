@@ -1,0 +1,20 @@
+{
+    "report_id": "4e0c18d9-65e9-4dca-99ac-c4b2e0de4a63",
+    "generated": "2026-05-09T03:25:57.112625Z",
+    "metadata": {
+        "operating_system": "Windows",
+        "platform_version": "10.0.26100",
+        "total_scanned": 19653,
+        "total_threats": 0,
+        "critical_threats": 0,
+        "high_threats": 0,
+        "medium_threats": 0,
+        "correlation_threshold": 60
+    },
+    "threats_by_severity": {
+        "critical": [],
+        "high": [],
+        "medium": []
+    },
+    "all_threats": []
+}

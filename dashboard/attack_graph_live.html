@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — Attack Intelligence Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #080c14;
+      --bg2: #0d1422;
+      --bg3: #111827;
+      --card: #131c2e;
+      --card2: #192033;
+      --border: #1e2d47;
+      --border2: #253650;
+      --accent: #00d4ff;
+      --accent2: #0090cc;
+      --green: #00e676;
+      --yellow: #ffd54f;
+      --orange: #ff9800;
+      --red: #ff3d71;
+      --red2: #c62828;
+      --purple: #9c27b0;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated grid background ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative; z-index: 10;
+      background: linear-gradient(135deg, #0a0f1e 0%, #0d1832 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 32px rgba(0,0,0,.5);
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(0,212,255,.4);
+    }
+    .logo h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: .05em; }
+    .logo span { font-size: .75rem; color: var(--text2); font-weight: 400; }
+    .header-meta { display: flex; gap: 24px; align-items: center; }
+    .meta-pill {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: .75rem; color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .meta-pill span { color: var(--accent); }
+    .live-badge {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .72rem; color: var(--green);
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(.7); }
+    }
+
+    /* ── KPI bar ── */
+    .kpi-bar {
+      position: relative; z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi {
+      background: var(--bg2);
+      padding: 18px 24px;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: background .2s;
+    }
+    .kpi:hover { background: var(--card); }
+    .kpi-label { font-size: .7rem; color: var(--text3); text-transform: uppercase; letter-spacing: .1em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .kpi-sub   { font-size: .72rem; color: var(--text2); }
+    .c-red    { color: var(--red);    }
+    .c-orange { color: var(--orange); }
+    .c-yellow { color: var(--yellow); }
+    .c-green  { color: var(--green);  }
+    .c-accent { color: var(--accent); }
+
+    /* ── Main grid ── */
+    main {
+      position: relative; z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      padding: 20px 24px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .card:hover {
+      border-color: var(--border2);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .card-header {
+      padding: 14px 20px;
+      background: var(--card2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-title {
+      font-size: .8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--text2);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-title-icon { font-size: 1rem; }
+    .card-badge {
+      font-size: .68rem; font-family: 'JetBrains Mono', monospace;
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 4px; color: var(--text2);
+    }
+
+    /* ── Attack Graph Canvas ── */
+    #graph-card { grid-column: 1 / 2; grid-row: 1 / 2; min-height: 380px; }
+    #graph-canvas { width: 100%; height: 340px; display: block; }
+
+    /* ── Timeline ── */
+    #timeline-card { grid-column: 2 / 3; grid-row: 1 / 2; min-height: 380px; }
+    .timeline { padding: 12px 20px; max-height: 320px; overflow-y: auto; }
+    .timeline::-webkit-scrollbar { width: 4px; }
+    .timeline::-webkit-scrollbar-track { background: var(--bg); }
+    .timeline::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 130px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeInUp .3s ease both;
+    }
+    .tl-item:last-child { border-bottom: none; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .tl-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem; color: var(--text3);
+      padding-top: 2px;
+    }
+    .tl-body { display: flex; flex-direction: column; gap: 4px; }
+    .tl-host { font-size: .8rem; font-weight: 600; color: var(--text); }
+    .tl-event { font-size: .72rem; color: var(--text2); }
+    .tl-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .action-chip {
+      font-size: .62rem; padding: 2px 7px; border-radius: 4px;
+      background: rgba(0,212,255,.12); border: 1px solid rgba(0,212,255,.25);
+      color: var(--accent); font-family: 'JetBrains Mono', monospace;
+    }
+    .threat-badge {
+      font-size: .65rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+    .tb-CRITICAL { background: rgba(255,61,113,.15); color: var(--red);    border: 1px solid rgba(255,61,113,.3); }
+    .tb-HIGH     { background: rgba(255,152,0,.15);  color: var(--orange); border: 1px solid rgba(255,152,0,.3); }
+    .tb-MEDIUM   { background: rgba(255,213,79,.1);  color: var(--yellow); border: 1px solid rgba(255,213,79,.25); }
+    .tb-LOW      { background: rgba(0,230,118,.1);   color: var(--green);  border: 1px solid rgba(0,230,118,.25); }
+
+    /* ── Heatmap ── */
+    #heatmap-card { grid-column: 1 / 3; grid-row: 2 / 3; }
+    .heatmap-wrap { padding: 16px 20px; overflow-x: auto; }
+    .heatmap-table {
+      border-collapse: collapse;
+      font-size: .72rem;
+      min-width: 600px;
+    }
+    .heatmap-table th {
+      padding: 6px 12px;
+      color: var(--text3);
+      text-transform: uppercase; letter-spacing: .08em;
+      font-size: .65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .heatmap-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: background .15s;
+    }
+    .heatmap-table tr:hover td { background: rgba(255,255,255,.03); }
+    .heat-cell {
+      width: 60px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem; font-weight: 600;
+      cursor: default;
+      transition: transform .15s;
+      position: relative;
+    }
+    .heat-cell:hover { transform: scale(1.1); z-index: 5; }
+    .heat-empty { background: rgba(255,255,255,.04); color: var(--text3); }
+    .heat-0  { background: rgba(0,230,118,.12); color: var(--green);   border:1px solid rgba(0,230,118,.2); }
+    .heat-1  { background: rgba(255,213,79,.12); color: var(--yellow); border:1px solid rgba(255,213,79,.2); }
+    .heat-2  { background: rgba(255,152,0,.15);  color: var(--orange); border:1px solid rgba(255,152,0,.25); }
+    .heat-3  { background: rgba(255,61,113,.18); color: var(--red);    border:1px solid rgba(255,61,113,.3); }
+
+    /* ── Tooltip ── */
+    .tooltip {
+      position: fixed;
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: .72rem;
+      color: var(--text);
+      pointer-events: none;
+      z-index: 9999;
+      box-shadow: 0 8px 32px rgba(0,0,0,.6);
+      line-height: 1.6;
+      max-width: 260px;
+      display: none;
+    }
+    .tooltip.show { display: block; }
+    .tooltip-title { font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+
+    /* ── Empty state ── */
+    .empty-state {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 48px; gap: 12px;
+      color: var(--text3);
+    }
+    .empty-icon { font-size: 2rem; }
+    .empty-msg  { font-size: .8rem; }
+
+    /* Scroll style */
+    * { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <h1>AEGIS</h1>
+      <span>Advanced XDR · Attack Intelligence Dashboard</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-pill">Report: <span id="header-ts">—</span></div>
+    <div class="meta-pill">Events: <span id="header-events">0</span></div>
+    <div class="live-badge"><div class="live-dot"></div>LIVE DATA</div>
+  </div>
+</header>
+
+<!-- ── KPI bar ── -->
+<div class="kpi-bar">
+  <div class="kpi">
+    <div class="kpi-label">Critical Alerts</div>
+    <div class="kpi-value c-red" id="kpi-critical">0</div>
+    <div class="kpi-sub">Immediate action required</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">High Severity</div>
+    <div class="kpi-value c-orange" id="kpi-high">0</div>
+    <div class="kpi-sub">Elevated response needed</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Avg. Risk Score</div>
+    <div class="kpi-value c-accent" id="kpi-avg-risk">—</div>
+    <div class="kpi-sub">Across all events</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Attack Chains</div>
+    <div class="kpi-value c-yellow" id="kpi-chains">0</div>
+    <div class="kpi-sub">Multi-stage sequences</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Avg. Confidence</div>
+    <div class="kpi-value c-green" id="kpi-confidence">—</div>
+    <div class="kpi-sub">Detection certainty</div>
+  </div>
+</div>
+
+<!-- ── Main panels ── -->
+<main>
+  <!-- Attack Graph -->
+  <div class="card" id="graph-card">
+    <div class="card-header">
+      <div class="card-title"><span class="card-title-icon">🕸</span> Attack Graph</div>
+      <div class="card-badge" id="graph-badge">0 nodes</div>
+    </div>
+    <canvas id="graph-canvas"></canvas>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card" id="timeline-card">
+    <div class="card-header">
+      <div class="card-title"><span class="card-title-icon">📅</span> Incident Timeline</div>
+      <div class="card-badge" id="timeline-badge">0 events</div>
+    </div>
+    <div class="timeline" id="timeline-body">
+      <div class="empty-state"><div class="empty-icon">⏳</div><div class="empty-msg">Waiting for data...</div></div>
+    </div>
+  </div>
+
+  <!-- Heatmap -->
+  <div class="card" id="heatmap-card">
+    <div class="card-header">
+      <div class="card-title"><span class="card-title-icon">🔥</span> Risk Heatmap — Host × Event Type</div>
+      <div class="card-badge" id="heatmap-badge">0 hosts</div>
+    </div>
+    <div class="heatmap-wrap">
+      <div id="heatmap-body">
+        <div class="empty-state"><div class="empty-icon">📊</div><div class="empty-msg">No data yet</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  AEGIS ATTACK INTELLIGENCE DASHBOARD  —  Option B: Embedded JSON
+// ════════════════════════════════════════════════════════════════════
+
+// ── EMBEDDED_DATA injected by connector_fusion.py ──────────────────
+const EMBEDDED_DATA = {
+  "generated_at": "2026-05-09T04:08:24.669908+00:00",
+  "total_events": 164,
+  "decisions": [
+    {
+      "decision_id": "aeg-9bc28a41d598",
+      "generated_at": "2026-05-09T04:08:24.591815+00:00",
+      "risk_score": 21,
+      "threat_level": "LOW",
+      "confidence": 0.5,
+      "technique": null,
+      "technique_name": null,
+      "tactic": null,
+      "tactic_weight": null,
+      "all_techniques": [],
+      "explanation": [
+        "Elevated frequency: 'other' seen 4× from 'desktop-1g05ko4' in the last 5 minutes.",
+        "Behavioral diversity detected: 2 distinct event types across 6 recent events on 'desktop-1g05ko4' — possible multi-phase activity.",
+        "Event type 'other' carries LOW severity (weight=0.30) — baseline monitoring.",
+        "Standard asset: 'desktop-1g05ko4' — baseline context risk.",
+        "No MITRE technique mapping found — applying baseline weight.",
+        "Temporal decay applied (decay=0.20): event is 12514.7h old — risk reduced for aged events.",
+        "Duplicate suppression: identical event seen 3× recently (score reduced from 1.4 to 5.0).",
+        "LSTM Context-Aware Fusion: Correlation (5) + Sequence AI (60, seq=1 events) → 21 [weights rule=70%/ai=30%]"
+      ],
+      "actions": {
+        "auto": [
+          {
+            "action": "monitor",
+            "label": "Enhanced Monitoring",
+            "description": "Increase logging verbosity and alert frequency for this host.",
+            "reason": "Passive collection of additional evidence without disruption.",
+            "impact": "No operational impact. May increase log volume.",
+            "mitre_d3fend": "D3-ORP",
+            "requires_approval": false
+          },
+          {
+            "action": "alert_soc",
+            "label": "Alert SOC Analyst",
+            "description": "Send real-time notification to on-duty SOC analyst.",
+            "reason": "Human review required to confirm or dismiss the threat.",
+            "impact": "Analyst workload increase — no system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          }
+        ],
+        "manual": [
+          {
+            "action": "dump_memory",
+            "label": "Forensic Memory Dump",
+            "description": "Capture full volatile memory for forensic analysis (WinPMEM/LiME).",
+            "reason": "Preserve evidence of in-memory malware, injected code, or credentials.",
+            "impact": "Brief performance impact (<5 min). No operational disruption.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "block_ip",
+            "label": "Block Source IP",
+            "description": "Add source IP to firewall deny list / EDR network block.",
+            "reason": "Prevent continued external communication from threat actor.",
+            "impact": "May disrupt legitimate traffic if IP is shared (NAT/cloud).",
+            "mitre_d3fend": "D3-SCO",
+            "requires_approval": false
+          }
+        ]
+      },
+      "playbook_name": "Generic Threat Response",
+      "playbook_escalated": false,
+      "intelligence": {
+        "rules_fired": [],
+        "forced_actions": [],
+        "score_delta": 0.0,
+        "adjusted_score": 21,
+        "threat_level_override": null,
+        "force_isolation": false,
+        "force_escalation": false,
+        "approval_bypass": false,
+        "reasoning": [],
+        "any_rule_fired": false
+      },
+      "event_summary": {
+        "host": "desktop-1g05ko4",
+        "event_type": "other",
+        "timestamp": "2024-12-03T17:26:32.694000+00:00",
+        "source_ip": null,
+        "dest_ip": null,
+        "process": "file_system",
+        "user": "SYSTEM",
+        "asset_tier": "STANDARD",
+        "frequency": 4,
+        "frequency_burst": false,
+        "is_duplicate": true,
+        "is_allowlisted": false,
+        "chain_detected": false,
+        "chain_pattern": null,
+        "recent_chain": [
+          "other",
+          "failed_login",
+          "other",
+          "other",
+          "other",
+          "other"
+        ],
+        "attack_session_id": "AS-20241203-desktop-1g05ko4-14443723",
+        "events_in_session": 1,
+        "kill_chain": "Other"
+      },
+      "factor_breakdown": {
+        "factors": {
+          "severity": 0.3,
+          "frequency": 0.671,
+          "correlation": 0.367,
+          "context": 0.3,
+          "mitre": 0.3
+        },
+        "weighted_contributions": {
+          "weighted_severity": 0.075,
+          "weighted_frequency": 0.134,
+          "weighted_correlation": 0.073,
+          "weighted_context": 0.045,
+          "weighted_mitre": 0.06
+        },
+        "raw_fused": 0.388,
+        "decay": 0.2,
+        "final_raw": 0.078
+      }
+    },
+    {
+      "decision_id": "aeg-7c19ff9af806",
+      "generated_at": "2026-05-09T04:08:24.620821+00:00",
+      "risk_score": 21,
+      "threat_level": "LOW",
+      "confidence": 0.5,
+      "technique": null,
+      "technique_name": null,
+      "tactic": null,
+      "tactic_weight": null,
+      "all_techniques": [],
+      "explanation": [
+        "Elevated frequency: 'other' seen 3× from 'desktop-1g05ko4' in the last 5 minutes.",
+        "Behavioral diversity detected: 2 distinct event types across 5 recent events on 'desktop-1g05ko4' — possible multi-phase activity.",
+        "Event type 'other' carries LOW severity (weight=0.30) — baseline monitoring.",
+        "Standard asset: 'desktop-1g05ko4' — baseline context risk.",
+        "No MITRE technique mapping found — applying baseline weight.",
+        "Temporal decay applied (decay=0.20): event is 12269.4h old — risk reduced for aged events.",
+        "Duplicate suppression: identical event seen 2× recently (score reduced from 1.4 to 5.0).",
+        "LSTM Context-Aware Fusion: Correlation (5) + Sequence AI (59, seq=1 events) → 21 [weights rule=70%/ai=30%]"
+      ],
+      "actions": {
+        "auto": [
+          {
+            "action": "monitor",
+            "label": "Enhanced Monitoring",
+            "description": "Increase logging verbosity and alert frequency for this host.",
+            "reason": "Passive collection of additional evidence without disruption.",
+            "impact": "No operational impact. May increase log volume.",
+            "mitre_d3fend": "D3-ORP",
+            "requires_approval": false
+          },
+          {
+            "action": "alert_soc",
+            "label": "Alert SOC Analyst",
+            "description": "Send real-time notification to on-duty SOC analyst.",
+            "reason": "Human review required to confirm or dismiss the threat.",
+            "impact": "Analyst workload increase — no system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          }
+        ],
+        "manual": [
+          {
+            "action": "dump_memory",
+            "label": "Forensic Memory Dump",
+            "description": "Capture full volatile memory for forensic analysis (WinPMEM/LiME).",
+            "reason": "Preserve evidence of in-memory malware, injected code, or credentials.",
+            "impact": "Brief performance impact (<5 min). No operational disruption.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "block_ip",
+            "label": "Block Source IP",
+            "description": "Add source IP to firewall deny list / EDR network block.",
+            "reason": "Prevent continued external communication from threat actor.",
+            "impact": "May disrupt legitimate traffic if IP is shared (NAT/cloud).",
+            "mitre_d3fend": "D3-SCO",
+            "requires_approval": false
+          }
+        ]
+      },
+      "playbook_name": "Generic Threat Response",
+      "playbook_escalated": false,
+      "intelligence": {
+        "rules_fired": [],
+        "forced_actions": [],
+        "score_delta": 0.0,
+        "adjusted_score": 21,
+        "threat_level_override": null,
+        "force_isolation": false,
+        "force_escalation": false,
+        "approval_bypass": false,
+        "reasoning": [],
+        "any_rule_fired": false
+      },
+      "event_summary": {
+        "host": "desktop-1g05ko4",
+        "event_type": "other",
+        "timestamp": "2024-12-13T22:44:45.931000+00:00",
+        "source_ip": null,
+        "dest_ip": null,
+        "process": "file_system",
+        "user": "SYSTEM",
+        "asset_tier": "STANDARD",
+        "frequency": 3,
+        "frequency_burst": false,
+        "is_duplicate": true,
+        "is_allowlisted": false,
+        "chain_detected": false,
+        "chain_pattern": null,
+        "recent_chain": [
+          "other",
+          "failed_login",
+          "other",
+          "other",
+          "other"
+        ],
+        "attack_session_id": "AS-20241213-desktop-1g05ko4-14451082",
+        "events_in_session": 1,
+        "kill_chain": "Other"
+      },
+      "factor_breakdown": {
+        "factors": {
+          "severity": 0.3,
+          "frequency": 0.578,
+          "correlation": 0.38,
+          "context": 0.3,
+          "mitre": 0.3
+        },
+        "weighted_contributions": {
+          "weighted_severity": 0.075,
+          "weighted_frequency": 0.116,
+          "weighted_correlation": 0.076,
+          "weighted_context": 0.045,
+          "weighted_mitre": 0.06
+        },
+        "raw_fused": 0.372,
+        "decay": 0.2,
+        "final_raw": 0.074
+      }
+    },
+    {
+      "decision_id": "aeg-9503699df770",
+      "generated_at": "2026-05-09T04:08:24.640915+00:00",
+      "risk_score": 36,
+      "threat_level": "MEDIUM",
+      "confidence": 0.4,
+      "technique": null,
+      "technique_name": null,
+      "tactic": null,
+      "tactic_weight": null,
+      "all_techniques": [],
+      "explanation": [
+        "Behavioral diversity detected: 2 distinct event types across 4 recent events on 'desktop-1g05ko4' — possible multi-phase activity.",
+        "Moderate frequency: 2 recent events of same type on host.",
+        "Event type 'other' carries LOW severity (weight=0.30) — baseline monitoring.",
+        "Standard asset: 'desktop-1g05ko4' — baseline context risk.",
+        "No MITRE technique mapping found — applying baseline weight.",
+        "Temporal decay applied (decay=0.20): event is 972.8h old — risk reduced for aged events.",
+        "Duplicate suppression: identical event seen 1× recently (score reduced from 1.3 to 5.0).",
+        "LSTM Context-Aware Fusion: Correlation (5) + Sequence AI (58, seq=1 events) → 36 [weights rule=40%/ai=60%]"
+      ],
+      "actions": {
+        "auto": [
+          {
+            "action": "monitor",
+            "label": "Enhanced Monitoring",
+            "description": "Increase logging verbosity and alert frequency for this host.",
+            "reason": "Passive collection of additional evidence without disruption.",
+            "impact": "No operational impact. May increase log volume.",
+            "mitre_d3fend": "D3-ORP",
+            "requires_approval": false
+          },
+          {
+            "action": "alert_soc",
+            "label": "Alert SOC Analyst",
+            "description": "Send real-time notification to on-duty SOC analyst.",
+            "reason": "Human review required to confirm or dismiss the threat.",
+            "impact": "Analyst workload increase — no system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          }
+        ],
+        "manual": [
+          {
+            "action": "dump_memory",
+            "label": "Forensic Memory Dump",
+            "description": "Capture full volatile memory for forensic analysis (WinPMEM/LiME).",
+            "reason": "Preserve evidence of in-memory malware, injected code, or credentials.",
+            "impact": "Brief performance impact (<5 min). No operational disruption.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "block_ip",
+            "label": "Block Source IP",
+            "description": "Add source IP to firewall deny list / EDR network block.",
+            "reason": "Prevent continued external communication from threat actor.",
+            "impact": "May disrupt legitimate traffic if IP is shared (NAT/cloud).",
+            "mitre_d3fend": "D3-SCO",
+            "requires_approval": false
+          }
+        ]
+      },
+      "playbook_name": "Generic Threat Response",
+      "playbook_escalated": false,
+      "intelligence": {
+        "rules_fired": [],
+        "forced_actions": [],
+        "score_delta": 0.0,
+        "adjusted_score": 36,
+        "threat_level_override": null,
+        "force_isolation": false,
+        "force_escalation": false,
+        "approval_bypass": false,
+        "reasoning": [],
+        "any_rule_fired": false
+      },
+      "event_summary": {
+        "host": "desktop-1g05ko4",
+        "event_type": "other",
+        "timestamp": "2026-03-29T15:21:44.050000+00:00",
+        "source_ip": null,
+        "dest_ip": null,
+        "process": "file_system",
+        "user": "SYSTEM",
+        "asset_tier": "STANDARD",
+        "frequency": 2,
+        "frequency_burst": false,
+        "is_duplicate": true,
+        "is_allowlisted": false,
+        "chain_detected": false,
+        "chain_pattern": null,
+        "recent_chain": [
+          "other",
+          "failed_login",
+          "other",
+          "other"
+        ],
+        "attack_session_id": "AS-20260329-desktop-1g05ko4-14789980",
+        "events_in_session": 1,
+        "kill_chain": "Other"
+      },
+      "factor_breakdown": {
+        "factors": {
+          "severity": 0.3,
+          "frequency": 0.458,
+          "correlation": 0.4,
+          "context": 0.3,
+          "mitre": 0.3
+        },
+        "weighted_contributions": {
+          "weighted_severity": 0.075,
+          "weighted_frequency": 0.092,
+          "weighted_correlation": 0.08,
+          "weighted_context": 0.045,
+          "weighted_mitre": 0.06
+        },
+        "raw_fused": 0.352,
+        "decay": 0.2,
+        "final_raw": 0.07
+      }
+    },
+    {
+      "decision_id": "aeg-9c9689abf0fa",
+      "generated_at": "2026-05-09T04:08:24.650910+00:00",
+      "risk_score": 33,
+      "threat_level": "LOW",
+      "confidence": 0.4,
+      "technique": null,
+      "technique_name": null,
+      "tactic": null,
+      "tactic_weight": null,
+      "all_techniques": [],
+      "explanation": [
+        "Moderate frequency: 1 recent events of same type on host.",
+        "Event type 'other' carries LOW severity (weight=0.30) — baseline monitoring.",
+        "Standard asset: 'desktop-1g05ko4' — baseline context risk.",
+        "No MITRE technique mapping found — applying baseline weight.",
+        "Temporal decay applied (decay=0.20): event is 92.2h old — risk reduced for aged events.",
+        "LSTM Context-Aware Fusion: Correlation (1) + Sequence AI (55, seq=1 events) → 33 [weights rule=40%/ai=60%]"
+      ],
+      "actions": {
+        "auto": [
+          {
+            "action": "monitor",
+            "label": "Enhanced Monitoring",
+            "description": "Increase logging verbosity and alert frequency for this host.",
+            "reason": "Passive collection of additional evidence without disruption.",
+            "impact": "No operational impact. May increase log volume.",
+            "mitre_d3fend": "D3-ORP",
+            "requires_approval": false
+          },
+          {
+            "action": "alert_soc",
+            "label": "Alert SOC Analyst",
+            "description": "Send real-time notification to on-duty SOC analyst.",
+            "reason": "Human review required to confirm or dismiss the threat.",
+            "impact": "Analyst workload increase — no system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          }
+        ],
+        "manual": [
+          {
+            "action": "dump_memory",
+            "label": "Forensic Memory Dump",
+            "description": "Capture full volatile memory for forensic analysis (WinPMEM/LiME).",
+            "reason": "Preserve evidence of in-memory malware, injected code, or credentials.",
+            "impact": "Brief performance impact (<5 min). No operational disruption.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "block_ip",
+            "label": "Block Source IP",
+            "description": "Add source IP to firewall deny list / EDR network block.",
+            "reason": "Prevent continued external communication from threat actor.",
+            "impact": "May disrupt legitimate traffic if IP is shared (NAT/cloud).",
+            "mitre_d3fend": "D3-SCO",
+            "requires_approval": false
+          }
+        ]
+      },
+      "playbook_name": "Generic Threat Response",
+      "playbook_escalated": false,
+      "intelligence": {
+        "rules_fired": [],
+        "forced_actions": [],
+        "score_delta": 0.0,
+        "adjusted_score": 33,
+        "threat_level_override": null,
+        "force_isolation": false,
+        "force_escalation": false,
+        "approval_bypass": false,
+        "reasoning": [],
+        "any_rule_fired": false
+      },
+      "event_summary": {
+        "host": "desktop-1g05ko4",
+        "event_type": "other",
+        "timestamp": "2026-05-05T07:58:35.108000+00:00",
+        "source_ip": null,
+        "dest_ip": null,
+        "process": "file_system",
+        "user": "SYSTEM",
+        "asset_tier": "STANDARD",
+        "frequency": 1,
+        "frequency_burst": false,
+        "is_duplicate": false,
+        "is_allowlisted": false,
+        "chain_detected": false,
+        "chain_pattern": null,
+        "recent_chain": [
+          "other",
+          "failed_login",
+          "other"
+        ],
+        "attack_session_id": "AS-20260505-desktop-1g05ko4-14816399",
+        "events_in_session": 1,
+        "kill_chain": "Other"
+      },
+      "factor_breakdown": {
+        "factors": {
+          "severity": 0.3,
+          "frequency": 0.289,
+          "correlation": 0.05,
+          "context": 0.3,
+          "mitre": 0.3
+        },
+        "weighted_contributions": {
+          "weighted_severity": 0.075,
+          "weighted_frequency": 0.058,
+          "weighted_correlation": 0.01,
+          "weighted_context": 0.045,
+          "weighted_mitre": 0.06
+        },
+        "raw_fused": 0.248,
+        "decay": 0.2,
+        "final_raw": 0.05
+      }
+    },
+    {
+      "decision_id": "aeg-e3f5b7fe96e2",
+      "generated_at": "2026-05-09T04:08:24.662909+00:00",
+      "risk_score": 87,
+      "threat_level": "CRITICAL",
+      "confidence": 0.99,
+      "technique": "T1486",
+      "technique_name": "Data Encrypted for Impact",
+      "tactic": "Impact",
+      "tactic_weight": 1.0,
+      "all_techniques": [
+        {
+          "technique_id": "T1110",
+          "tactic": "Credential Access",
+          "sub_tactic": "Brute Force",
+          "description": "Adversary systematically attempts credentials to gain access. High frequency indicates automated brute-force or password spray.",
+          "weight": 0.55,
+          "reference": "https://attack.mitre.org/techniques/T1110/"
+        },
+        {
+          "technique_id": "T1110.001",
+          "tactic": "Credential Access",
+          "sub_tactic": "Password Guessing",
+          "description": "Targeted guessing of likely passwords for specific accounts without systematic enumeration.",
+          "weight": 0.45,
+          "reference": "https://attack.mitre.org/techniques/T1110/001/"
+        },
+        {
+          "technique_id": "T1486",
+          "tactic": "Impact",
+          "sub_tactic": "Data Encrypted for Impact",
+          "description": "Adversary encrypts files on the target system to extort payment or disrupt operations — highest severity impact technique.",
+          "weight": 1.0,
+          "reference": "https://attack.mitre.org/techniques/T1486/"
+        },
+        {
+          "technique_id": "T1490",
+          "tactic": "Impact",
+          "sub_tactic": "Inhibit System Recovery",
+          "description": "Adversary deletes shadow copies, disables backup services or boot recovery to prevent victim from restoring encrypted data.",
+          "weight": 0.95,
+          "reference": "https://attack.mitre.org/techniques/T1490/"
+        },
+        {
+          "technique_id": "T1055",
+          "tactic": "Defense Evasion",
+          "sub_tactic": "Process Injection",
+          "description": "Adversary injects malicious code into legitimate processes (DLL injection, reflective loading, process hollowing) to hide execution and evade AV/EDR detection.",
+          "weight": 0.9,
+          "reference": "https://attack.mitre.org/techniques/T1055/"
+        },
+        {
+          "technique_id": "T1562",
+          "tactic": "Defense Evasion",
+          "sub_tactic": "Impair Defenses",
+          "description": "Adversary disables security tools, clears logs, or degrades monitoring capabilities to avoid detection.",
+          "weight": 0.85,
+          "reference": "https://attack.mitre.org/techniques/T1562/"
+        },
+        {
+          "technique_id": "T1070",
+          "tactic": "Defense Evasion",
+          "sub_tactic": "Indicator Removal on Host",
+          "description": "Adversary removes artifacts such as event logs, prefetch files, or shell history to cover tracks.",
+          "weight": 0.82,
+          "reference": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ],
+      "explanation": [
+        "PLAYBOOK ESCALATED: ESCALATED: frequency (160) ≥ threshold (1) — all manual actions promoted to auto-execute without approval gate.",
+        "Event type 'ransomware_activity' carries MAXIMUM severity weight (1.00) — immediate threat indicator.",
+        "CRITICAL MITRE TECHNIQUE: T1486 (Data Encrypted for Impact) — tactic 'Impact' carries maximum threat weight (1.00). Adversary encrypts files on the target system to extort payment or disrupt operations — highest seve...",
+        "Behavioral diversity detected: 3 distinct event types across 7 recent events on 'desktop-1g05ko4' — possible multi-phase activity.",
+        "Standard asset: 'desktop-1g05ko4' — baseline context risk.",
+        "Attack Chain Engine: Multi-stage session 'AS-20260509-desktop-1g05ko4-14819164' detected. Risk and Confidence dynamically escalated.",
+        "LSTM Context-Aware Fusion: Correlation (100) + Sequence AI (59, seq=50 events) → 87 [weights rule=70%/ai=30%]"
+      ],
+      "actions": {
+        "auto": [
+          {
+            "action": "isolate_host",
+            "label": "Network Isolate Host",
+            "description": "Cut all network connectivity from host except EDR C2 channel.",
+            "reason": "Contain the threat, prevent lateral movement or exfiltration.",
+            "impact": "HIGHLY DISRUPTIVE — host loses all network access. Critical decision.",
+            "mitre_d3fend": "D3-SCO",
+            "requires_approval": true
+          },
+          {
+            "action": "dump_memory",
+            "label": "Forensic Memory Dump",
+            "description": "Capture full volatile memory for forensic analysis (WinPMEM/LiME).",
+            "reason": "Preserve evidence of in-memory malware, injected code, or credentials.",
+            "impact": "Brief performance impact (<5 min). No operational disruption.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "snapshot_vm",
+            "label": "Create VM Snapshot",
+            "description": "Take an immutable snapshot of the virtual machine disk state.",
+            "reason": "Preserve disk state for forensic analysis before remediation.",
+            "impact": "Temporary I/O overhead. Requires hypervisor access.",
+            "mitre_d3fend": "D3-ESCT",
+            "requires_approval": false
+          },
+          {
+            "action": "alert_soc",
+            "label": "Alert SOC Analyst",
+            "description": "Send real-time notification to on-duty SOC analyst.",
+            "reason": "Human review required to confirm or dismiss the threat.",
+            "impact": "Analyst workload increase — no system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          },
+          {
+            "action": "escalate",
+            "label": "Escalate to Incident Commander",
+            "description": "Page the senior analyst or incident commander for immediate review.",
+            "reason": "Threat severity exceeds operational analyst authority — escalate.",
+            "impact": "Operational overhead only. No system impact.",
+            "mitre_d3fend": "D3-ALARM",
+            "requires_approval": false
+          },
+          {
+            "action": "kill_process",
+            "label": "Terminate Malicious Process",
+            "description": "Force-terminate the specific suspicious process by PID.",
+            "reason": "Stop active threat execution immediately.",
+            "impact": "DESTRUCTIVE — may crash dependent services. Requires approval.",
+            "mitre_d3fend": "D3-PRI",
+            "requires_approval": true
+          },
+          {
+            "action": "revoke_sessions",
+            "label": "Revoke User Sessions",
+            "description": "Invalidate all active sessions and tokens for the affected user.",
+            "reason": "Deny attacker continued access via stolen credentials.",
+            "impact": "Logs out all affected user sessions. May disrupt active work.",
+            "mitre_d3fend": "D3-AUI",
+            "requires_approval": true
+          },
+          {
+            "action": "restore_backup",
+            "label": "Restore From Backup",
+            "description": "Initiate restore from last clean backup after ransomware containment.",
+            "reason": "Recover encrypted data without paying ransom.",
+            "impact": "Long recovery time. Data loss since last backup.",
+            "mitre_d3fend": null,
+            "requires_approval": true
+          }
+        ],
+        "manual": []
+      },
+      "playbook_name": "Ransomware Containment Response",
+      "playbook_escalated": true,
+      "intelligence": {
+        "rules_fired": [],
+        "forced_actions": [],
+        "score_delta": 0.0,
+        "adjusted_score": 87,
+        "threat_level_override": null,
+        "force_isolation": false,
+        "force_escalation": false,
+        "approval_bypass": false,
+        "reasoning": [],
+        "any_rule_fired": false
+      },
+      "event_summary": {
+        "host": "desktop-1g05ko4",
+        "event_type": "ransomware_activity",
+        "timestamp": "2026-05-09T04:08:24.139207+00:00",
+        "source_ip": null,
+        "dest_ip": null,
+        "process": "file_system",
+        "user": "SYSTEM",
+        "asset_tier": "STANDARD",
+        "frequency": 0,
+        "frequency_burst": false,
+        "is_duplicate": false,
+        "is_allowlisted": false,
+        "chain_detected": false,
+        "chain_pattern": null,
+        "recent_chain": [
+          "other",
+          "failed_login",
+          "other",
+          "other",
+          "other",
+          "other",
+          "ransomware_activity"
+        ],
+        "attack_session_id": "AS-20260509-desktop-1g05ko4-14819164",
+        "events_in_session": 160,
+        "kill_chain": "Other ➜ Failed Login ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion ➜ Ransomware Activity ➜ Defense Evasion"
+      },
+      "factor_breakdown": {
+        "factors": {
+          "severity": 1.0,
+          "frequency": 0.1,
+          "correlation": 0.386,
+          "context": 0.3,
+          "mitre": 1.0
+        },
+        "weighted_contributions": {
+          "weighted_severity": 0.25,
+          "weighted_frequency": 0.02,
+          "weighted_correlation": 0.077,
+          "weighted_context": 0.045,
+          "weighted_mitre": 0.2
+        },
+        "raw_fused": 0.592,
+        "decay": 1.0,
+        "final_raw": 0.592
+      }
+    }
+  ]
+};
+
+// ════════════════════════════════════════════════════════════════════
+//  Colour helpers
+// ════════════════════════════════════════════════════════════════════
+const SEV_COLOR = {
+  CRITICAL: '#ff3d71', HIGH: '#ff9800', MEDIUM: '#ffd54f', LOW: '#00e676', UNKNOWN: '#64748b'
+};
+const ETYPE_COLOR = {
+  ransomware_activity        : '#ff3d71',
+  lateral_movement           : '#ff9800',
+  credential_dump            : '#9c27b0',
+  reflective_dll_injection   : '#f44336',
+  defense_evasion            : '#ff7043',
+  persistence                : '#ffd54f',
+  brute_force                : '#42a5f5',
+  failed_login               : '#4fc3f7',
+  c2_communication           : '#ef5350',
+};
+function etypeColor(e){ return ETYPE_COLOR[e] || '#00d4ff'; }
+
+function riskClass(score){
+  if(score >= 80) return 3;
+  if(score >= 60) return 2;
+  if(score >= 35) return 1;
+  return 0;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Data extraction helpers
+// ════════════════════════════════════════════════════════════════════
+function getDecisions(){ return (EMBEDDED_DATA && EMBEDDED_DATA.decisions) ? EMBEDDED_DATA.decisions : []; }
+
+function parseTimestamp(ts){
+  try{ return new Date(ts); } catch(_){ return new Date(); }
+}
+function fmtTime(ts){
+  try{
+    const d = parseTimestamp(ts);
+    return d.toLocaleString('en-GB',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  } catch(_){ return ts || '—'; }
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  KPI Bar
+// ════════════════════════════════════════════════════════════════════
+function populateKPIs(decisions){
+  const ts = EMBEDDED_DATA && EMBEDDED_DATA.generated_at ? fmtTime(EMBEDDED_DATA.generated_at) : '—';
+  document.getElementById('header-ts').textContent     = ts;
+  document.getElementById('header-events').textContent = decisions.length;
+
+  let critical=0, high=0, chains=0, totalRisk=0, totalConf=0, confCount=0;
+  decisions.forEach(d => {
+    const lvl  = d.threat_level || '';
+    const risk = d.risk_score   || 0;
+    totalRisk += risk;
+    const conf = d.confidence;
+    if(conf !== undefined && conf !== null){ totalConf += conf; confCount++; }
+    if(lvl === 'CRITICAL') critical++;
+    else if(lvl === 'HIGH') high++;
+    const es = d.event_summary || {};
+    if(es.chain_detected) chains++;
+  });
+  document.getElementById('kpi-critical').textContent   = critical;
+  document.getElementById('kpi-high').textContent        = high;
+  document.getElementById('kpi-chains').textContent      = chains;
+  document.getElementById('kpi-avg-risk').textContent   = decisions.length ? Math.round(totalRisk/decisions.length) : '—';
+  document.getElementById('kpi-confidence').textContent = confCount ? (totalConf/confCount*100).toFixed(1)+'%' : '—';
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Attack Graph (canvas)
+// ════════════════════════════════════════════════════════════════════
+function buildGraph(decisions){
+  const canvas = document.getElementById('graph-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  // High-DPI
+  const W = canvas.parentElement.clientWidth;
+  const H = 340;
+  canvas.width  = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  ctx.clearRect(0,0,W,H);
+
+  if(!decisions.length){
+    ctx.fillStyle = '#64748b';
+    ctx.font = '13px Inter';
+    ctx.textAlign = 'center';
+    ctx.fillText('No data available', W/2, H/2);
+    return;
+  }
+
+  // Build unique nodes from event types + techniques
+  const nodeMap = new Map();
+  const edges   = [];
+
+  decisions.forEach(d => {
+    const es  = d.event_summary || {};
+    const evt = es.event_type || 'unknown';
+    const techs = d.all_techniques || [];
+
+    if(!nodeMap.has(evt)){
+      nodeMap.set(evt, { id: evt, label: evt.replace(/_/g,' '), color: etypeColor(evt), count: 0 });
+    }
+    nodeMap.get(evt).count++;
+
+    // Link techniques as child nodes
+    techs.forEach(t => {
+      const tid = t.id || t.technique_id;
+      if(!tid) return;
+      if(!nodeMap.has(tid)){
+        nodeMap.set(tid, { id: tid, label: tid, color: '#0090cc', count: 0, isTechnique: true });
+      }
+      nodeMap.get(tid).count++;
+      edges.push({ from: evt, to: tid });
+    });
+  });
+
+  const nodes = Array.from(nodeMap.values());
+  document.getElementById('graph-badge').textContent = nodes.length + ' nodes';
+
+  // Layout: event types in outer ring, techniques inner
+  const eventNodes = nodes.filter(n => !n.isTechnique);
+  const techNodes  = nodes.filter(n => n.isTechnique);
+
+  const cx = W/2, cy = H/2;
+  const R1 = Math.min(cx, cy) * 0.62;
+  const R2 = Math.min(cx, cy) * 0.28;
+
+  eventNodes.forEach((n, i) => {
+    const angle = (i / eventNodes.length) * Math.PI * 2 - Math.PI/2;
+    n.x = cx + R1 * Math.cos(angle);
+    n.y = cy + R1 * Math.sin(angle);
+  });
+  techNodes.forEach((n, i) => {
+    const angle = (i / (techNodes.length || 1)) * Math.PI * 2 - Math.PI/2;
+    n.x = cx + R2 * Math.cos(angle);
+    n.y = cy + R2 * Math.sin(angle);
+  });
+
+  // Draw edges
+  edges.forEach(e => {
+    const from = nodeMap.get(e.from);
+    const to   = nodeMap.get(e.to);
+    if(!from || !to) return;
+    ctx.beginPath();
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(to.x, to.y);
+    ctx.strokeStyle = 'rgba(0,212,255,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // Arrow
+    const ang = Math.atan2(to.y - from.y, to.x - from.x);
+    const ar  = 12;
+    const tx  = to.x - Math.cos(ang)*ar;
+    const ty  = to.y - Math.sin(ang)*ar;
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(tx - 7*Math.cos(ang-0.35), ty - 7*Math.sin(ang-0.35));
+    ctx.lineTo(tx - 7*Math.cos(ang+0.35), ty - 7*Math.sin(ang+0.35));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(0,212,255,0.3)';
+    ctx.fill();
+  });
+
+  // Draw nodes
+  nodes.forEach(n => {
+    const r = n.isTechnique ? 14 : Math.min(10 + n.count*3, 22);
+
+    // Glow
+    const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r*2.5);
+    grd.addColorStop(0, n.color + '44');
+    grd.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r*2.5, 0, Math.PI*2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    // Circle
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, Math.PI*2);
+    ctx.fillStyle = n.color + '33';
+    ctx.fill();
+    ctx.strokeStyle = n.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    ctx.font = n.isTechnique ? '600 10px JetBrains Mono' : '500 10px Inter';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.textAlign = 'center';
+    const words = n.label.split(' ');
+    words.forEach((w, wi) => {
+      ctx.fillText(w, n.x, n.y + r + 14 + wi*12);
+    });
+  });
+
+  // Central AEGIS label
+  ctx.font = '700 14px Inter';
+  ctx.fillStyle = 'rgba(0,212,255,0.8)';
+  ctx.textAlign = 'center';
+  ctx.fillText('AEGIS', cx, cy + 5);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Timeline
+// ════════════════════════════════════════════════════════════════════
+function buildTimeline(decisions){
+  const container = document.getElementById('timeline-body');
+  const sorted    = [...decisions].sort((a,b) =>
+    parseTimestamp(a.generated_at||'') - parseTimestamp(b.generated_at||'')
+  );
+  document.getElementById('timeline-badge').textContent = sorted.length + ' events';
+
+  if(!sorted.length){
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-msg">No events recorded</div></div>';
+    return;
+  }
+
+  container.innerHTML = sorted.map((d, i) => {
+    const es      = d.event_summary || {};
+    const host    = es.host || '—';
+    const etype   = (es.event_type||'unknown').replace(/_/g,' ');
+    const lvl     = d.threat_level || 'UNKNOWN';
+    const ts      = fmtTime(d.generated_at);
+    const risk    = d.risk_score || 0;
+    const conf    = d.confidence !== undefined ? (d.confidence*100).toFixed(0)+'%' : '—';
+    const autos   = (d.actions && d.actions.auto)  ? d.actions.auto  : [];
+    const actions = autos.slice(0,4).map(a => `<span class="action-chip">${(a.action||a).replace(/_/g,' ')}</span>`).join('');
+    const techs   = (d.all_techniques||[]).slice(0,3).map(t=>`<span class="action-chip" style="border-color:#9c27b066;color:#ce93d8;background:rgba(156,39,176,.1)">${t.id||t.technique_id}</span>`).join('');
+    return `
+      <div class="tl-item" style="animation-delay:${i*0.04}s">
+        <div class="tl-time">${ts}</div>
+        <div class="tl-body">
+          <div class="tl-host">🖥 ${host} &nbsp;<span style="color:var(--text3);font-weight:400;font-size:.68rem">risk: ${risk}/100 · conf: ${conf}</span></div>
+          <div class="tl-event">${etype}</div>
+          <div class="tl-actions">${techs}${actions}</div>
+        </div>
+        <div><span class="threat-badge tb-${lvl}">${lvl}</span></div>
+      </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Risk Heatmap
+// ════════════════════════════════════════════════════════════════════
+function buildHeatmap(decisions){
+  const container = document.getElementById('heatmap-body');
+
+  // Build host × eventType matrix
+  const hostSet  = new Set();
+  const etypeSet = new Set();
+  const matrix   = {};   // matrix[host][etype] = {maxRisk, count, conf, techniques}
+
+  decisions.forEach(d => {
+    const es    = d.event_summary || {};
+    const host  = es.host || 'unknown';
+    const etype = es.event_type || 'unknown';
+    const risk  = d.risk_score || 0;
+    const conf  = d.confidence || 0;
+    const techs = (d.all_techniques||[]).map(t=>t.id||'').filter(Boolean).join(', ');
+
+    hostSet.add(host);
+    etypeSet.add(etype);
+    if(!matrix[host]) matrix[host] = {};
+    if(!matrix[host][etype]) matrix[host][etype] = { maxRisk: 0, count: 0, conf: 0, techs: '' };
+    const cell = matrix[host][etype];
+    if(risk > cell.maxRisk){ cell.maxRisk = risk; cell.conf = conf; cell.techs = techs; }
+    cell.count++;
+  });
+
+  const hosts  = [...hostSet];
+  const etypes = [...etypeSet];
+
+  document.getElementById('heatmap-badge').textContent = hosts.length + ' hosts';
+
+  if(!hosts.length){
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-msg">No data available</div></div>';
+    return;
+  }
+
+  const hdrs = etypes.map(e =>
+    `<th title="${e}">${e.replace(/_/g,' ').slice(0,16)}</th>`
+  ).join('');
+
+  const rows = hosts.map(host => {
+    const cells = etypes.map(etype => {
+      const cell = matrix[host] && matrix[host][etype];
+      if(!cell) return `<td><div class="heat-cell heat-empty">—</div></td>`;
+      const cls  = `heat-${riskClass(cell.maxRisk)}`;
+      const tip  = `host: ${host}\ntype: ${etype}\nmax risk: ${cell.maxRisk}\nconfidence: ${(cell.conf*100).toFixed(0)}%\ntechniques: ${cell.techs||'—'}\ncount: ${cell.count}`;
+      return `<td><div class="heat-cell ${cls}" data-tip="${tip}">${cell.maxRisk}</div></td>`;
+    }).join('');
+    return `<tr><td style="color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:.7rem;white-space:nowrap;padding-right:16px">🖥 ${host}</td>${cells}</tr>`;
+  }).join('');
+
+  container.innerHTML = `
+    <table class="heatmap-table">
+      <thead><tr><th>Host</th>${hdrs}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+  // Tooltip
+  const tip = document.getElementById('tooltip');
+  container.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      tip.classList.add('show');
+      const lines = el.dataset.tip.split('\n');
+      tip.innerHTML = `<div class="tooltip-title">${lines[0]}</div>` +
+        lines.slice(1).map(l => {
+          const [k,v] = l.split(':');
+          return `<div style="color:var(--text2)">${k}: <span style="color:var(--text)">${v||''}</span></div>`;
+        }).join('');
+      tip.style.left = (e.clientX + 16) + 'px';
+      tip.style.top  = (e.clientY - 10) + 'px';
+    });
+    el.addEventListener('mouseleave', () => tip.classList.remove('show'));
+  });
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Bootstrap
+// ════════════════════════════════════════════════════════════════════
+function boot(){
+  const decisions = getDecisions();
+  populateKPIs(decisions);
+  buildTimeline(decisions);
+  buildGraph(decisions);
+  buildHeatmap(decisions);
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('resize', () => buildGraph(getDecisions()));
+</script>
+</body>
+</html>

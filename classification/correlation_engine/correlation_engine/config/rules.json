@@ -1,0 +1,386 @@
+[
+  {
+    "rule_id": "RULE-001",
+    "name": "Brute Force Login Detection",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "failed_login",
+        "min_count": 5
+      }
+    ],
+    "group_by": "source_ip",
+    "time_window": 300,
+    "category": "Credential Access",
+    "base_score": 60,
+    "mitre_techniques": [
+      "T1110",
+      "T1110.001"
+    ],
+    "kill_chain_phase": "Exploitation",
+    "recommended_action": "Block source IP, alert SOC, force MFA re-enrollment",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-002",
+    "name": "Lateral Movement via SMB",
+    "priority": 2,
+    "conditions": [
+      {
+        "indicator": "smb_connection",
+        "min_count": 3
+      },
+      {
+        "indicator": "new_host_access",
+        "min_count": 2
+      }
+    ],
+    "group_by": "source_ip",
+    "time_window": 600,
+    "category": "Lateral Movement",
+    "base_score": 75,
+    "mitre_techniques": [
+      "T1021",
+      "T1021.002"
+    ],
+    "kill_chain_phase": "Lateral Movement",
+    "recommended_action": "Isolate affected hosts, capture traffic, escalate to IR",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-003",
+    "name": "Data Exfiltration via Large Outbound Transfer",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "large_outbound_transfer",
+        "min_count": 1
+      },
+      {
+        "indicator": "external_connection",
+        "min_count": 1
+      },
+      {
+        "indicator": "rare_domain",
+        "min_count": 1
+      }
+    ],
+    "time_window": 900,
+    "category": "Exfiltration",
+    "base_score": 85,
+    "mitre_techniques": [
+      "T1048",
+      "T1041"
+    ],
+    "kill_chain_phase": "Actions on Objectives",
+    "recommended_action": "Block egress, preserve memory, initiate DLP review",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-004",
+    "name": "Privilege Escalation Attempt",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "privilege_escalation_attempt",
+        "min_count": 1
+      },
+      {
+        "indicator": "admin_account_activity",
+        "min_count": 1
+      }
+    ],
+    "time_window": 300,
+    "category": "Privilege Escalation",
+    "base_score": 80,
+    "mitre_techniques": [
+      "T1068",
+      "T1548"
+    ],
+    "kill_chain_phase": "Privilege Escalation",
+    "recommended_action": "Revoke elevated privileges, audit sudo logs, notify admin",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-005",
+    "name": "Malware Execution via Suspicious Process",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "suspicious_process_execution",
+        "min_count": 1
+      },
+      {
+        "indicator": "unusual_parent_process",
+        "min_count": 1
+      }
+    ],
+    "time_window": 120,
+    "category": "Execution",
+    "base_score": 90,
+    "mitre_techniques": [
+      "T1059",
+      "T1204"
+    ],
+    "kill_chain_phase": "Exploitation",
+    "recommended_action": "Kill process, quarantine host, submit sample for sandbox analysis",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-006",
+    "name": "Multi-Stage Attack: Recon to Exploitation",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "port_scan",
+        "min_count": 1
+      },
+      {
+        "indicator": "failed_login",
+        "min_count": 3
+      },
+      {
+        "indicator": "suspicious_process_execution",
+        "min_count": 1
+      }
+    ],
+    "time_window": 1800,
+    "category": "Multi-Stage Attack",
+    "base_score": 95,
+    "mitre_techniques": [
+      "T1046",
+      "T1110",
+      "T1059"
+    ],
+    "kill_chain_phase": "Exploitation",
+    "recommended_action": "Immediate host isolation, full IR engagement, forensic capture",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-007",
+    "name": "Persistence via Scheduled Task or Service",
+    "priority": 2,
+    "conditions": [
+      {
+        "indicator": "scheduled_task_creation",
+        "min_count": 1
+      }
+    ],
+    "time_window": 600,
+    "category": "Persistence",
+    "base_score": 65,
+    "mitre_techniques": [
+      "T1053",
+      "T1543"
+    ],
+    "kill_chain_phase": "Persistence",
+    "recommended_action": "Remove scheduled task, audit startup items, review user activity",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-008",
+    "name": "Command and Control Beaconing",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "periodic_outbound_connection",
+        "min_count": 3
+      },
+      {
+        "indicator": "external_connection",
+        "min_count": 3
+      }
+    ],
+    "time_window": 1200,
+    "category": "Command and Control",
+    "base_score": 88,
+    "mitre_techniques": [
+      "T1071",
+      "T1571"
+    ],
+    "kill_chain_phase": "Command & Control",
+    "recommended_action": "Block C2 IPs/domains, trace callback intervals, sinkhole if possible",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-009",
+    "name": "Account Discovery and Enumeration",
+    "priority": 3,
+    "conditions": [
+      {
+        "indicator": "account_enumeration",
+        "min_count": 5
+      }
+    ],
+    "time_window": 300,
+    "category": "Discovery",
+    "base_score": 50,
+    "mitre_techniques": [
+      "T1087",
+      "T1069"
+    ],
+    "kill_chain_phase": "Reconnaissance",
+    "recommended_action": "Monitor account queries, alert on repeated enumeration, check for automation",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-010",
+    "name": "Defense Evasion via Log Clearing",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "log_clearing",
+        "min_count": 1
+      }
+    ],
+    "time_window": 60,
+    "category": "Defense Evasion",
+    "base_score": 92,
+    "mitre_techniques": [
+      "T1070",
+      "T1070.001"
+    ],
+    "kill_chain_phase": "Defense Evasion",
+    "recommended_action": "Preserve remaining logs, trigger immediate incident response, check for rootkit",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-011",
+    "name": "PowerShell with Encoded Command",
+    "priority": 2,
+    "conditions": [
+      {
+        "indicator": "powershell_execution",
+        "min_count": 1
+      },
+      {
+        "indicator": "encoded_command",
+        "min_count": 1
+      }
+    ],
+    "time_window": 60,
+    "category": "Execution",
+    "base_score": 70,
+    "mitre_techniques": [
+      "T1059",
+      "T1059.001"
+    ],
+    "kill_chain_phase": "Exploitation",
+    "recommended_action": "Decode command line, check for network callback, isolate host",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-012",
+    "name": "Full Attack Lifecycle Chain",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "port_scan",
+        "min_count": 1
+      },
+      {
+        "indicator": "failed_login",
+        "min_count": 1
+      },
+      {
+        "indicator": "successful_login",
+        "min_count": 1
+      },
+      {
+        "indicator": "scheduled_task_creation",
+        "min_count": 1
+      }
+    ],
+    "sequence": true,
+    "group_by": "source_ip",
+    "time_window": 3600,
+    "category": "Multi-Stage Attack",
+    "base_score": 100,
+    "mitre_techniques": [
+      "T1046",
+      "T1110",
+      "T1078",
+      "T1053"
+    ],
+    "kill_chain_phase": "Actions on Objectives",
+    "recommended_action": "High-priority IR alert: Complete host compromise sequence detected. Immediate isolation and forensic analysis required.",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-013",
+    "name": "Suspicious Web Browsing Activity",
+    "priority": 2,
+    "conditions": [
+      {
+        "indicator": "suspicious_browser_search",
+        "min_count": 1
+      },
+      {
+        "indicator": "suspicious_file_download_url",
+        "min_count": 1
+      }
+    ],
+    "time_window": 3600,
+    "category": "Initial Access",
+    "base_score": 75,
+    "mitre_techniques": [
+      "T1189",
+      "T1105",
+      "T1566"
+    ],
+    "kill_chain_phase": "Delivery",
+    "recommended_action": "Investigate downloaded file, trace source URL, scan host for matching indicators.",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-014",
+    "name": "Standalone AI Malware Detection",
+    "priority": 2,
+    "conditions": [
+      {
+        "indicator": "ai_malware_detected",
+        "min_count": 1
+      }
+    ],
+    "time_window": 300,
+    "category": "AI Inference",
+    "base_score": 60,
+    "mitre_techniques": [
+      "T1059",
+      "T1204"
+    ],
+    "kill_chain_phase": "Exploitation",
+    "recommended_action": "Review AI classification confidence and malware type, isolate host if confidence is high.",
+    "enabled": true
+  },
+  {
+    "rule_id": "RULE-015",
+    "name": "Correlated Attack (AI + Behavioral)",
+    "priority": 1,
+    "conditions": [
+      {
+        "indicator": "ai_malware_detected",
+        "min_count": 1
+      },
+      {
+        "indicator": "suspicious_process_execution",
+        "min_count": 1
+      },
+      {
+        "indicator": "external_connection",
+        "min_count": 1
+      }
+    ],
+    "time_window": 600,
+    "category": "Multi-Stage Attack",
+    "base_score": 95,
+    "mitre_techniques": [
+      "T1059",
+      "T1041",
+      "T1571"
+    ],
+    "kill_chain_phase": "Command & Control",
+    "recommended_action": "High-priority IR alert: AI detection correlated with suspicious behavioral activity. Immediate host isolation required.",
+    "enabled": true
+  }
+]

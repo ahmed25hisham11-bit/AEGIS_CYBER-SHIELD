@@ -1,0 +1,91 @@
+{
+    "indicator_weights": {
+        "failed_login": 10,
+        "successful_login": 2,
+        "smb_connection": 15,
+        "new_host_access": 12,
+        "large_outbound_transfer": 25,
+        "external_connection": 8,
+        "privilege_escalation_attempt": 30,
+        "admin_account_activity": 15,
+        "suspicious_process_execution": 35,
+        "unusual_parent_process": 20,
+        "port_scan": 18,
+        "scheduled_task_creation": 20,
+        "periodic_outbound_connection": 22,
+        "account_enumeration": 8,
+        "log_clearing": 40,
+        "rdp_connection": 12,
+        "powershell_execution": 18,
+        "encoded_command": 25,
+        "dns_lookup_external": 6,
+        "file_deletion": 15,
+        "registry_modification": 18,
+        "command_injection": 30,
+        "sql_injection_attempt": 28,
+        "http_error_flood": 12,
+        "suspicious_browser_search": 20,
+        "suspicious_file_download_url": 30,
+        "ai_malware_detected": 90
+    },
+    "context_weights": {
+        "description": "Bonus score applied when specific indicators appear together",
+        "scenarios": [
+            {
+                "indicators": [
+                    "powershell_execution",
+                    "encoded_command"
+                ],
+                "bonus": 25
+            }
+        ]
+    },
+    "multi_indicator_bonus": {
+        "description": "Extra multiplier when N or more distinct indicator types are seen together",
+        "thresholds": [
+            {
+                "min_distinct_types": 2,
+                "multiplier": 1.1
+            },
+            {
+                "min_distinct_types": 3,
+                "multiplier": 1.25
+            },
+            {
+                "min_distinct_types": 4,
+                "multiplier": 1.45
+            },
+            {
+                "min_distinct_types": 5,
+                "multiplier": 1.70
+            }
+        ]
+    },
+    "recency_decay": {
+        "description": "Score multiplier applied based on how old (seconds) the oldest event is",
+        "decay_steps": [
+            {
+                "max_age_seconds": 60,
+                "multiplier": 1.0
+            },
+            {
+                "max_age_seconds": 300,
+                "multiplier": 0.95
+            },
+            {
+                "max_age_seconds": 900,
+                "multiplier": 0.88
+            },
+            {
+                "max_age_seconds": 1800,
+                "multiplier": 0.80
+            }
+        ],
+        "default_multiplier": 0.70
+    },
+    "confidence_normalization": {
+        "description": "Caps and normalises the final raw score to a 0-100 confidence band",
+        "cap": 100,
+        "min": 0
+    }
+}

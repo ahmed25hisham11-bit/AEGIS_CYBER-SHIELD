@@ -1,0 +1,10 @@
+flask
+flask-cors
+flask-limiter
+bcrypt
+pyjwt
+python-dotenv
+xhtml2pdf
+flask-socketio
+flask-session
+eventlet

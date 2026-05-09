@@ -1,0 +1,57 @@
+{
+    "severity_bands": [
+        {
+            "label": "CRITICAL",
+            "min_score": 90,
+            "max_score": 100,
+            "color": "RED",
+            "escalate": true,
+            "notify_channels": [
+                "soc",
+                "management",
+                "ir_team"
+            ]
+        },
+        {
+            "label": "HIGH",
+            "min_score": 70,
+            "max_score": 89,
+            "color": "ORANGE",
+            "escalate": true,
+            "notify_channels": [
+                "soc",
+                "ir_team"
+            ]
+        },
+        {
+            "label": "MEDIUM",
+            "min_score": 45,
+            "max_score": 69,
+            "color": "YELLOW",
+            "escalate": false,
+            "notify_channels": [
+                "soc"
+            ]
+        },
+        {
+            "label": "LOW",
+            "min_score": 20,
+            "max_score": 44,
+            "color": "BLUE",
+            "escalate": false,
+            "notify_channels": [
+                "soc_analyst"
+            ]
+        },
+        {
+            "label": "INFO",
+            "min_score": 0,
+            "max_score": 19,
+            "color": "GREEN",
+            "escalate": false,
+            "notify_channels": []
+        }
+    ],
+    "minimum_confidence_to_alert": 40,
+    "minimum_confidence_to_report": 1
+}

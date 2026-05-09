@@ -1,0 +1,14 @@
+# AEGIS Risk Fusion Engine — Dependencies
+# No external API dependencies. All packages are standard scientific Python.
+
+# Only required if you want to run the demo with colored terminal output
+# on older Windows (colorama wraps ANSI codes for cmd.exe compatibility)
+colorama>=0.4.6
+
+# Deep Learning — AI Risk Engine (Phase 7)
+torch>=2.0.0              # PyTorch for neural networks
+numpy>=1.21.0            # Numerical computing
+scikit-learn>=1.0.0      # Preprocessing, metrics
+
+# Type checking (optional, for development)
+# mypy>=1.0
